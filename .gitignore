@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+AI就业文献PDF.zip
+.pytest_cache/
+*.log
+.claude/settings.local.json

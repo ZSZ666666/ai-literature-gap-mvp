@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>选题罗盘 · MVP</title>
+<style>
+  :root{
+    --bg:#f5f7fa;--card:#fff;--ink:#16202a;--muted:#667085;--line:#e4e7ec;
+    --accent:#0f766e;--accent2:#115e59;--accent-weak:#e6f4f1;
+    --warn:#b45309;--warn-weak:#fff7e6;--danger:#b42318;--danger-weak:#fef3f2;
+    --violet:#6d28d9;--violet-weak:#f5f3ff;--blue:#1d4ed8;--blue-weak:#eff6ff;
+    --radius:16px;--shadow:0 10px 30px rgba(16,24,40,.08);--shadow-sm:0 2px 8px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  input,textarea,select{font:inherit;color:inherit}
+  h1,h2,h3,h4{margin:0;line-height:1.35}p{margin:0}
+  .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px 24px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .brand-mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:16px}
+  .tag{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-weak);padding:3px 8px;border-radius:999px}
+  .layout{display:flex;gap:24px;max-width:1440px;margin:0 auto;padding:24px}
+  .sidebar{width:252px;flex:0 0 252px}.main{flex:1;min-width:0}
+  .side-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px;margin-bottom:16px}
+  .side-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.6px;margin-bottom:10px}
+  .project-name{font-weight:700;font-size:14px;margin-bottom:2px;word-break:break-word}
+  .project-meta{font-size:12px;color:var(--muted);word-break:break-word}
+  .steps{display:flex;flex-direction:column;gap:6px}
+  .step-btn{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:12px;color:var(--muted);border:1px solid transparent;width:100%}
+  .step-btn:hover{background:#f8fafc;color:var(--ink)}
+  .step-btn.active{background:var(--accent-weak);color:var(--accent2);border-color:#c7e7e2;font-weight:700}
+  .step-no{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#eef2f6;color:#475467;flex:0 0 22px}
+  .step-btn.active .step-no{background:var(--accent);color:#fff}.step-btn.done .step-no{background:#d1fadf;color:#05603a}
+  .side-note{font-size:12px;color:var(--muted)}.side-note b{color:var(--ink)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .panel-head{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .panel-head h2{font-size:20px}.panel-head p{color:var(--muted);margin-top:4px;font-size:13px}
+  .panel-body{padding:24px 26px}.panel-foot{padding:16px 26px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fcfcfd}
+  .step-panel{display:none}.step-panel.active{display:block}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:10px;font-weight:650;font-size:13px;border:1px solid transparent;white-space:nowrap}
+  .btn:active{transform:translateY(1px)}.btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent2)}
+  .btn.ghost{background:#fff;border-color:var(--line);color:#344054}.btn.ghost:hover{background:#f9fafb}
+  .btn.soft{background:var(--accent-weak);color:var(--accent2)}.btn.danger{background:var(--danger-weak);color:var(--danger)}
+  .btn.small{padding:6px 10px;border-radius:8px;font-size:12px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:700;color:#344054}
+  .field .hint{font-size:12px;color:var(--muted)}
+  .input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;outline:none;font-size:13px;transition:.15s}
+  .input:focus,textarea:focus,select:focus{border-color:#8fd3cb;box-shadow:0 0 0 4px rgba(15,118,110,.08)}
+  textarea{resize:vertical;min-height:72px}
+  .hero{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#f0fdfa,#f8fafc);border:1px solid #ccfbf1;margin-bottom:20px}
+  .hero .ico{width:34px;height:34px;border-radius:10px;background:#ccfbf1;display:grid;place-items:center;font-size:17px;flex:0 0 34px}
+  .hero b{display:block;margin-bottom:2px}.hero p{font-size:12.5px;color:#475467}
+  .muted{color:var(--muted)}.small{font-size:12px}
+  .dropzone{border:1.5px dashed #b7c3d0;border-radius:14px;padding:28px 20px;text-align:center;background:#fbfdff;cursor:pointer}
+  .dropzone:hover{border-color:var(--accent);background:#f6fefc}.dropzone .big{font-size:26px;margin-bottom:6px}.dropzone b{color:var(--accent2)}
+  .file-list{margin-top:16px;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto}
+  .file-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .file-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:10px;font-weight:800;background:#eef2f6;color:#475467;flex:0 0 34px}
+  .file-icon.pdf{background:var(--danger-weak);color:var(--danger)}.file-icon.doc{background:var(--blue-weak);color:var(--blue)}
+  .file-main{flex:1;min-width:0}.file-name{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .file-meta{font-size:11.5px;color:var(--muted)}.status{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eef2f6;color:#475467;white-space:nowrap}
+  .status.success{background:#ecfdf3;color:#067647}.status.failed{background:var(--danger-weak);color:var(--danger)}
+  .status.duplicate{background:var(--warn-weak);color:var(--warn)}.status.pending{background:#eef2f6;color:#475467}
+  .coverage{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{font-size:12px;padding:5px 10px;border-radius:999px;background:#f2f4f7;color:#475467;font-weight:600}
+  .chip.ok{background:#ecfdf3;color:#067647}.chip.bad{background:var(--danger-weak);color:var(--danger)}.chip.warn{background:var(--warn-weak);color:var(--warn)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .toolbar-left,.toolbar-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .gap-list{display:flex;flex-direction:column;gap:12px}
+  .gap-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+  .gap-card.selected{border-color:#99d6cf;box-shadow:0 0 0 3px rgba(15,118,110,.06)}
+  .gap-top{display:flex;gap:10px;align-items:flex-start}.gap-check{margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex:0 0 16px}
+  .gap-main{flex:1;min-width:0}.gap-title{font-weight:700;font-size:14px;margin-bottom:2px}.gap-desc{color:#475467;font-size:13px}
+  .badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:6px;font-size:11px;font-weight:800}
+  .badge.A{background:#ecfdf3;color:#067647}.badge.B{background:var(--warn-weak);color:var(--warn)}.badge.C{background:var(--violet-weak);color:var(--violet)}
+  .meta-line{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11.5px;color:var(--muted);margin-top:6px}
+  .quote{margin:10px 0 0;padding:9px 12px;border-left:3px solid #99d6cf;background:#f8fdfc;color:#344054;font-size:12.5px;border-radius:0 8px 8px 0}
+  .gap-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .empty{border:1px dashed #cfd8e3;border-radius:14px;padding:34px 20px;text-align:center;color:var(--muted);background:#fbfdff}
+  .empty .big{font-size:30px;margin-bottom:8px}
+  .matrix-wrap{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:auto;background:#fff}
+  table.matrix{width:100%;border-collapse:collapse;min-width:880px;font-size:12px}
+  table.matrix th,table.matrix td{padding:9px 10px;border-bottom:1px solid #eef2f6;vertical-align:top;text-align:left}
+  table.matrix th{background:#f8fafc;color:#475467;font-weight:700}
+  table.matrix td.doc{font-weight:600;min-width:190px}.cell-empty{background:var(--warn-weak);color:var(--warn);font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted)}
+  .cards{display:grid;grid-template-columns:1fr;gap:14px}
+  .topic-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+  .topic-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+  .topic-head h3{font-size:15px}.topic-head .idx{font-size:11px;color:var(--muted);font-weight:700}
+  .topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.topic-grid .full{grid-column:1/-1}
+  .export-box{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;margin-bottom:16px}
+  .checkline{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:13px;color:#344054}.checkline input{width:16px;height:16px;accent-color:var(--accent)}
+  .radio-row{display:flex;gap:16px;flex-wrap:wrap}.radio-row label{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.radio-row input{accent-color:var(--accent)}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+  .modal-backdrop.hidden{display:none}.modal{width:min(820px,100%);max-height:86vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(16,24,40,.25)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+  .modal-head h3{font-size:16px}.modal-close{width:32px;height:32px;border-radius:9px;background:#f2f4f7;color:#475467;font-size:18px}
+  .modal-body{padding:20px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:#fcfcfd;position:sticky;bottom:0}
+  .evidence-meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);margin-bottom:12px}
+  .evidence-quote{background:#f0fdfa;border-left:4px solid #2dd4bf;padding:12px 14px;border-radius:0 10px 10px 0;font-size:13.5px;color:#134e4a}
+  .evidence-note{margin-top:12px;font-size:12px;color:var(--muted);background:#f8fafc;border:1px dashed #cfd8e3;padding:10px 12px;border-radius:10px}
+  .preview{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto;font-size:12px;line-height:1.6;white-space:pre-wrap;max-height:60vh}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#16202a;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:min(620px,90vw)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.error{background:var(--danger)}.toast.ok{background:#067647}
+  .loading{display:flex;align-items:center;gap:10px;padding:18px;color:var(--muted)}
+  .spinner{width:18px;height:18px;border-radius:50%;border:2px solid #d1d5db;border-top-color:var(--accent);animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .footnote{margin-top:14px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+  @media(max-width:1000px){.layout{flex-direction:column;padding:16px}.sidebar{width:100%;flex:auto}.steps{flex-direction:row;overflow:auto}.step-btn{min-width:150px}.grid-2,.topic-grid{grid-template-columns:1fr}.panel-head,.panel-body,.panel-foot{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">◈</span> 选题罗盘 <span class="tag">MVP · 本地运行</span></div>
+  <div style="display:flex;gap:12px;align-items:center">
+    <span class="small muted" id="saveStatus">就绪</span>
+    <button class="btn ghost small" id="reloadBtn" type="button">重新开始</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-card">
+      <div class="side-title">当前项目</div>
+      <div id="sideName" class="project-name">未创建</div>
+      <div id="sideMeta" class="project-meta">先新建项目</div>
+    </div>
+    <div class="side-card">
+      <div class="side-title">流程</div>
+      <nav class="steps" id="stepNav">
+        <button class="step-btn active" data-step="1" type="button"><span class="step-no">1</span> 新建项目</button>
+        <button class="step-btn" data-step="2" type="button"><span class="step-no">2</span> 上传与解析</button>
+        <button class="step-btn" data-step="3" type="button"><span class="step-no">3</span> 缺口与证据</button>
+        <button class="step-btn" data-step="4" type="button"><span class="step-no">4</span> 选题卡</button>
+        <button class="step-btn" data-step="5" type="button"><span class="step-no">5</span> 导出</button>
+      </nav>
+    </div>
+    <div class="side-card">
+      <div class="side-title">说明</div>
+      <div class="side-note">本地 MVP：真实解析 PDF / DOCX / TXT；证据保留文献、页码/段落；缺口与选题卡由确定性引擎生成。数据只存本机 <b>mvp/data</b>。</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="step-1" class="step-panel active">
+      <div class="panel">
+        <div class="panel-head"><div><h2>新建分析项目</h2><p>告诉工具你在研究什么；之后的缺口和选题会围绕这个方向。</p></div><span class="tag">第 1 / 5 步</span></div>
+        <div class="panel-body">
+          <div class="hero"><div class="ico">◎</div><div><b>为什么要填方向？</b><p>缺口与选题依赖你关心的领域。方向越具体，结果越可讨论；不确定时可直接打开示例项目。</p></div></div>
+          <div class="grid-2">
+            <div class="field"><label for="direction">选题方向 / 关键词（必填）</label><input id="direction" class="input" placeholder="例：AI 采用对就业结构的影响"><span class="hint">一句到三句即可。</span></div>
+            <div class="field"><label for="discipline">学科 / 专业</label><input id="discipline" class="input" placeholder="例：工程管理 / 管理学"></div>
+            <div class="field"><label for="language">文献语言</label><select id="language" class="input"><option>中英混合（英文略多）</option><option>中英混合（中文略多）</option><option>以英文为主</option><option>以中文为主</option></select></div>
+            <div class="field"><label for="docType">文献类型</label><select id="docType" class="input"><option>期刊论文</option><option>学位论文</option><option>会议论文</option><option>混合</option></select></div>
+          </div>
+          <div class="footnote"><span>ⓘ</span><span>MVP 真实解析文件；本地运行，不上传外部服务。示例项目使用 4 篇自造示例文献。</span></div>
+        </div>
+        <div class="panel-foot"><button class="btn ghost" id="sampleProjectBtn" type="button">打开示例项目</button><button class="btn primary" id="step1Next" type="button">下一步：上传文献 →</button></div>
+      </div>
+    </section>
+
+    <section id="step-2" class="step-panel">
+      <div class="panel">
+        <div class="panel-head"><div><h2>上传并解析文献</h2><p>选择 PDF / DOCX / TXT（TXT 便于测试）。解析后显示成功/失败/重复；失败不阻塞。</p></div><span class="tag">第 2 / 5 步</span></div>
+        <div class="panel-body">
+          <div class="dropzone" id="dropzone" role="button" tabindex="0"><div class="big">⇪</div><div><b>点击选择文件</b>，或拖到这里</div><div class="small muted" style="margin-top:4px">PDF / DOCX / TXT；单文件 ≤50MB；单次 ≤50 篇</div></div>
+          <input id="fileInput" type="file" multiple accept=".pdf,.docx,.doc,.txt,.md" style="display:none">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn soft small" id="loadSamplesBtn" type="button">载入示例文献（4 篇）</button>
+            <button class="btn ghost small" id="clearFilesBtn" type="button">清空文件</button>
+            <button class="btn primary small" id="parseBtn" type="button">开始解析</button>
+            <span class="small muted" id="parseHint">选择文件后点“开始解析”</span>
+          </div>
+          <div id="coverage" class="coverage"></div>
+          <div id="fileList" class="file-list"><div class="empty"><div class="big">▤</div><div>还没有文件。选择文件或载入示例文献。</div></div></div>
+          <div class="footnote"><span>ⓘ</span><span>解析失败的文件会在覆盖说明中列出原因；不参与缺口分析。</span></div>
+        </div>
+        <div class="panel-foot"><button class="btn ghost" id="step2Back" type="button">← 上一步</button><button class="btn primary" id="step2Next" type="button">下一步：生成缺口 →</button></div>
+      </div>
+    </section>
+
+    <section id="step-3" class="step-panel">
+      <div class="panel">
+        <div class="panel-head"><div><h2>研究缺口与证据</h2><p>每条缺口都来自原文证据；勾选、合并、删除后再生成选题卡。</p></div><span class="tag">第 3 / 5 步</span></div>
+        <div class="panel-body">
+          <div class="toolbar">
+            <div class="toolbar-left"><button class="btn primary small" id="generateGapsBtn" type="button">生成缺口</button><button class="btn ghost small" id="selectAllBtn" type="button">全选</button><button class="btn ghost small" id="clearSelBtn" type="button">清空选择</button><button class="btn ghost small" id="mergeBtn" type="button">合并所选</button><button class="btn ghost small" id="undoBtn" type="button" disabled>撤销</button></div>
+            <div class="toolbar-right"><span class="chip" id="gapCount">已选 0 条</span><button class="btn ghost small" id="matrixBtn" type="button">展开证据矩阵</button></div>
+          </div>
+          <div id="gapArea"><div class="empty"><div class="big">◇</div><div>还没有缺口。点击“生成缺口”。</div></div></div>
+          <div id="matrixArea" style="display:none"><div class="matrix-wrap"><table class="matrix"><thead><tr><th>文献</th><th>研究问题与方法</th><th>主要结论</th><th>局限与未来研究</th></tr></thead><tbody id="matrixBody"></tbody></table></div><div class="legend"><span><i style="width:10px;height:10px;background:#fde68a;display:inline-block;border-radius:3px"></i> 空格：可能是缺口</span><span>矩阵为只读；真实证据在缺口卡与证据弹窗中。</span></div></div>
+          <div class="footnote"><span>ⓘ</span><span>“查看证据”显示原文、文献、页码/段落；无原文的句子不会进入缺口。</span></div>
+        </div>
+        <div class="panel-foot"><button class="btn ghost" id="step3Back" type="button">← 上一步</button><button class="btn primary" id="generateCardsBtn" type="button">生成选题卡 →</button></div>
+      </div>
+    </section>
+
+    <section id="step-4" class="step-panel">
+      <div class="panel">
+        <div class="panel-head"><div><h2>候选选题卡</h2><p>每张卡把缺口变成可讨论的研究问题；字段可编辑，来源证据不丢。</p></div><span class="tag">第 4 / 5 步</span></div>
+        <div class="panel-body">
+          <div class="toolbar"><div class="toolbar-left"><span class="chip" id="cardCount">0 张卡</span><span class="small muted">编辑后请逐张保存</span></div><div class="toolbar-right"><button class="btn ghost small" id="regenerateBtn" type="button">重新生成</button></div></div>
+          <div id="cardsArea"><div class="empty"><div class="big">▦</div><div>还没有选题卡。先回到缺口页选择至少 1 条缺口。</div></div></div>
+          <div class="footnote"><span>ⓘ</span><span>创新点只相对本批文献，不承诺全局新颖；待验证关键词用于后续查新。</span></div>
+        </div>
+        <div class="panel-foot"><button class="btn ghost" id="step4Back" type="button">← 返回缺口</button><button class="btn primary" id="step4Next" type="button">去导出 →</button></div>
+      </div>
+    </section>
+
+    <section id="step-5" class="step-panel">
+      <div class="panel">
+        <div class="panel-head"><div><h2>导出结果</h2><p>勾选内容，先预览再下载；导出件标注“仅基于本批文献”。</p></div><span class="tag">第 5 / 5 步</span></div>
+        <div class="panel-body">
+          <div class="grid-2">
+            <div class="export-box"><h3 class="small" style="font-size:14px;margin-bottom:10px">1. 选择格式</h3><div class="radio-row"><label><input type="radio" name="fmt" value="word" checked> Word（.doc）</label><label><input type="radio" name="fmt" value="md"> Markdown（.md）</label></div><div class="footnote" style="margin-top:10px"><span>ⓘ</span><span>Word 用兼容 HTML 生成 .doc，Word/WPS 可打开。</span></div></div>
+            <div class="export-box"><h3 class="small" style="font-size:14px;margin-bottom:10px">2. 选择内容</h3><label class="checkline"><input type="checkbox" id="expGaps" checked> 研究缺口清单</label><label class="checkline"><input type="checkbox" id="expCards" checked> 候选选题卡</label><label class="checkline"><input type="checkbox" id="expDocs" checked> 文献列表</label><label class="checkline"><input type="checkbox" id="expEvidence" checked> 证据附录</label><label class="checkline"><input type="checkbox" id="expCoverage" checked> 覆盖说明</label></div>
+          </div>
+          <div class="export-box" style="margin-top:16px"><h3 class="small" style="font-size:14px;margin-bottom:8px">3. 范围与元数据</h3><p class="small muted">导出件包含生成时间、版本、分析范围、证据页码/段落、覆盖计数。</p><div id="exportSummary" class="coverage"></div></div>
+          <div class="footnote"><span>ⓘ</span><span>下载在浏览器本地生成，不上传外部服务。</span></div>
+        </div>
+        <div class="panel-foot"><button class="btn ghost" id="step5Back" type="button">← 上一步</button><div style="display:flex;gap:8px"><button class="btn ghost" id="previewBtn" type="button">预览</button><button class="btn primary" id="downloadBtn" type="button">下载</button></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><div class="modal-head"><h3 id="modalTitle">提示</h3><button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-actions" id="modalActions"></div></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = (s, r=document) => r.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const S = {
+    step:1, maxStep:1, project:null,
+    gaps:[], selected:new Set(), cards:[], matrixOpen:false, undo:[],
+    exportFormat:'word',
+    exportSections:{gaps:true,cards:true,docs:true,evidence:true,coverage:true}
+  };
+  let toastTimer = null;
+
+  function toast(msg, type='info'){
+    const el = $('#toast'); el.textContent = msg;
+    el.className = 'toast show' + (type==='error'?' error':type==='ok'?' ok':'');
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=>{el.className='toast';}, 3000);
+  }
+  function openModal(title, body, actions){
+    $('#modalTitle').textContent = title;
+    $('#modalBody').innerHTML = body;
+    $('#modalActions').innerHTML = actions || '<button class="btn ghost" type="button" data-close="1">关闭</button>';
+    $('#modal').classList.remove('hidden');
+  }
+  function closeModal(){ $('#modal').classList.add('hidden'); }
+  function confirmModal(title, msg, onOk){
+    openModal(title, '<p>'+esc(msg)+'</p>', '<button class="btn ghost" type="button" data-close="1">取消</button><button class="btn primary" type="button" id="modalOk">确认</button>');
+    $('#modalOk').onclick = ()=>{closeModal(); onOk();};
+  }
+  async function api(path, opts){
+    const res = await fetch(path, opts||{});
+    let data;
+    try { data = await res.json(); } catch(e){ throw new Error('服务器返回异常（HTTP '+res.status+'）'); }
+    if (!res.ok || data.ok === false) throw new Error(data.error || ('HTTP '+res.status));
+    return data;
+  }
+  const pid = () => S.project ? S.project.id : '';
+  function setSave(txt){ $('#saveStatus').textContent = txt; }
+
+  function renderStep(){
+    document.querySelectorAll('.step-panel').forEach(el=>el.classList.remove('active'));
+    $('#step-'+S.step).classList.add('active');
+    document.querySelectorAll('#stepNav .step-btn').forEach(btn=>{
+      const n = Number(btn.dataset.step);
+      btn.classList.toggle('active', n===S.step);
+      btn.classList.toggle('done', n<S.step && n<=S.maxStep);
+    });
+    renderSide(); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function renderSide(){
+    if (!S.project){ $('#sideName').textContent='未创建'; $('#sideMeta').textContent='先新建项目'; return; }
+    $('#sideName').textContent = S.project.direction || S.project.name || '未命名项目';
+    $('#sideMeta').textContent = [S.project.discipline || '学科待填写', S.project.language, S.project.doc_type].join(' · ');
+  }
+  function go(n){
+    if (n > S.maxStep){ toast('请先完成当前步骤','error'); return; }
+    if (n===4 && !S.cards.length){ toast('请先生成选题卡','error'); return; }
+    if (n===5 && !S.cards.length){ toast('请先生成选题卡','error'); return; }
+    S.step = n;
+    if (n===3) renderGaps();
+    if (n===4) renderCards();
+    if (n===5) renderExport();
+    renderStep();
+  }
+
+  // ---- step 1 ----
+  async function createProject(useSample){
+    const direction = $('#direction').value.trim();
+    if (!direction){ toast('请先填写选题方向','error'); $('#direction').focus(); return; }
+    setSave('创建中…');
+    try {
+      let data = await api('/api/projects', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        direction, discipline:$('#discipline').value.trim(), language:$('#language').value, doc_type:$('#docType').value
+      })});
+      S.project = data.project;
+      if (useSample){
+        data = await api('/api/projects/'+pid()+'/samples', {method:'POST'});
+        S.project = data.project;
+      }
+      S.maxStep = 2; S.step = 2; renderStep(); renderFiles(); setSave('已创建');
+      toast(useSample ? '已创建示例项目：4 篇示例文献，点击“开始解析”' : '项目已创建：请上传文献', 'ok');
+    } catch(e){ setSave('出错'); toast(e.message,'error'); }
+  }
+  function fillSample(){
+    $('#direction').value = 'AI 采用对就业结构的影响';
+    $('#discipline').value = '工程管理 / 管理学';
+    $('#language').value = '中英混合（英文略多）';
+    $('#docType').value = '期刊论文';
+  }
+
+  // ---- step 2 ----
+  async function uploadFiles(files){
+    if (!S.project){ toast('请先创建项目','error'); return; }
+    const fd = new FormData();
+    Array.from(files).forEach(f=>fd.append('files',f));
+    setSave('上传中…');
+    try {
+      const data = await api('/api/projects/'+pid()+'/files',{method:'POST',body:fd});
+      S.project = data.project; renderFiles(); setSave('已上传');
+      toast('已上传 '+data.added+' 个文件；点“开始解析”', 'ok');
+    } catch(e){ setSave('出错'); toast(e.message,'error'); }
+  }
+  async function loadSamples(){
+    if (!S.project){ toast('请先创建项目','error'); return; }
+    try {
+      const data = await api('/api/projects/'+pid()+'/samples',{method:'POST'});
+      S.project = data.project; renderFiles(); toast('已载入 '+data.added+' 篇示例文献','ok');
+    } catch(e){ toast(e.message,'error'); }
+  }
+  async function parseFiles(){
+    if (!S.project){ toast('请先创建项目','error'); return; }
+    const btn = $('#parseBtn'); btn.disabled=true; btn.textContent='解析中…';
+    setSave('解析中…');
+    try {
+      const data = await api('/api/projects/'+pid()+'/parse',{method:'POST'});
+      S.gaps=[]; S.selected=new Set(); S.cards=[]; S.undo=[]; updateUndoBtn();
+      S.project = data.project; S.maxStep=Math.max(S.maxStep,3); renderFiles(); setSave('已解析');
+      const c = S.project.coverage || {};
+      toast('解析完成：成功 '+(c.success||0)+' / 失败 '+(c.failed||0)+' / 重复 '+(c.duplicate||0), 'ok');
+    } catch(e){ toast(e.message,'error'); setSave('出错'); }
+    finally { btn.disabled=false; btn.textContent='开始解析'; }
+  }
+  function clearClientAnalysis(){
+    S.gaps=[]; S.selected=new Set(); S.cards=[]; S.undo=[]; S.maxStep=2; updateUndoBtn();
+  }
+  async function removeFile(fid){
+    if (!S.project) return;
+    const f=(S.project.files||[]).find(x=>x.id===fid); if (!f) return;
+    const hasAnalysis=(S.project.docs||[]).length>0 || S.gaps.length>0 || S.cards.length>0;
+    confirmModal('移除文件','移除「'+f.filename+'」'+(hasAnalysis?'后，当前解析、缺口与选题卡将清空':'')+'；确定继续？',async()=>{
+      try{
+        const data=await api('/api/projects/'+pid()+'/files/'+encodeURIComponent(fid),{method:'DELETE'});
+        S.project=data.project; clearClientAnalysis(); renderFiles(); setSave('已移除'); toast('已移除文件','ok');
+      }catch(e){ toast(e.message,'error'); }
+    });
+  }
+  async function clearFiles(){
+    if (!S.project) return;
+    if (!(S.project.files||[]).length){ toast('还没有文件','error'); return; }
+    const hasAnalysis=(S.project.docs||[]).length>0 || S.gaps.length>0 || S.cards.length>0;
+    confirmModal('清空文件','会移除全部文件'+(hasAnalysis?'，并清空当前解析、缺口与选题卡':'')+'；确定继续？',async()=>{
+      try{
+        const data=await api('/api/projects/'+pid()+'/files',{method:'DELETE'});
+        S.project=data.project; clearClientAnalysis(); renderFiles(); setSave('已清空'); toast('已清空文件','ok');
+      }catch(e){ toast(e.message,'error'); }
+    });
+  }
+  function fileStatus(f){
+    const doc = (S.project.docs||[]).find(d=>d.id===f.id);
+    if (doc && doc.status==='parsed') return ['success','已解析'];
+    if (doc && doc.status==='failed') return ['failed','失败：'+(doc.error||'解析失败')];
+    const dup = ((S.project.coverage||{}).details||[]).find(d=>d.file===f.filename && d.status==='duplicate');
+    if (dup) return ['duplicate','重复'];
+    return ['pending','待解析'];
+  }
+  function renderFiles(){
+    if (!S.project){ return; }
+    const files = S.project.files || [];
+    const list = $('#fileList');
+    if (!files.length){ list.innerHTML = '<div class="empty"><div class="big">▤</div><div>还没有文件。选择文件或载入示例文献。</div></div>'; }
+    else {
+      list.innerHTML = files.map(f=>{
+        const [st,txt] = fileStatus(f);
+        const fmt = (f.format||'').toLowerCase();
+        const icon = fmt==='pdf'?'PDF':fmt==='docx'||fmt==='doc'?'DOC':'TXT';
+        return '<div class="file-row"><div class="file-icon '+fmt+'">'+icon+'</div><div class="file-main"><div class="file-name" title="'+esc(f.filename)+'">'+esc(f.filename)+'</div><div class="file-meta">'+Math.round((f.size||0)/1024)+' KB · '+esc(txt)+'</div></div><span class="status '+st+'">'+esc(txt.split('：')[0])+'</span><button class="btn danger small" data-remove-file="'+esc(f.id)+'" type="button">移除</button></div>';
+      }).join('');
+    }
+    const c = S.project.coverage || {};
+    $('#coverage').innerHTML = '<span class="chip ok">成功 '+(c.success||0)+'</span><span class="chip bad">失败 '+(c.failed||0)+'</span><span class="chip warn">重复 '+(c.duplicate||0)+'</span>';
+    const failed = (c.details||[]).filter(d=>d.status==='failed');
+    if (failed.length){ $('#coverage').innerHTML += '<span class="small muted">失败：'+failed.map(d=>esc(d.file)+'（'+esc(d.reason)+'）').join('；')+'</span>'; }
+    $('#parseHint').textContent = files.length ? (c.success ? '解析成功 '+c.success+' 篇，可进入下一步' : '解析完成，检查失败原因') : '选择文件后点“开始解析”';
+  }
+
+  // ---- step 3 ----
+  async function generateGaps(confirmed){
+    if (!S.project){ toast('请先创建项目','error'); return; }
+    if (!confirmed && S.gaps.length){
+      confirmModal('重新生成缺口','会覆盖当前缺口，并清空已生成的选题卡；是否继续？',()=>generateGaps(true));
+      return;
+    }
+    const btn = $('#generateGapsBtn'); btn.disabled=true; btn.textContent='生成中…';
+    $('#gapArea').innerHTML = '<div class="loading"><span class="spinner"></span><span>正在从证据中聚类缺口…</span></div>';
+    try {
+      const data = await api('/api/projects/'+pid()+'/gaps',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({confirm:!!confirmed})});
+      S.project = data.project; S.gaps = data.gaps || [];
+      S.selected = new Set(S.gaps.map(g=>g.id));
+      S.undo=[]; updateUndoBtn();
+      S.maxStep = Math.max(S.maxStep,3);
+      renderGaps(); toast('已生成 '+S.gaps.length+' 条缺口','ok'); setSave('已生成');
+    } catch(e){ toast(e.message,'error'); renderGaps(); }
+    finally { btn.disabled=false; btn.textContent='生成缺口'; }
+  }
+  function renderGaps(){
+    const area = $('#gapArea');
+    if (!S.gaps.length){ area.innerHTML = '<div class="empty"><div class="big">◇</div><div>还没有缺口。点击“生成缺口”。</div></div>'; $('#gapCount').textContent='已选 0 条'; updateUndoBtn(); return; }
+    area.innerHTML = '<div class="gap-list">'+S.gaps.map(g=>{
+      const selected = S.selected.has(g.id);
+      const evCount = (g.evidence_ids||[]).length;
+      return '<div class="gap-card '+(selected?'selected':'')+'" data-gap="'+esc(g.id)+'"><div class="gap-top"><input class="gap-check" type="checkbox" '+(selected?'checked':'')+' data-check="'+esc(g.id)+'"><div class="gap-main"><div class="gap-title"><span class="badge '+esc(g.type)+'">'+esc(g.type)+'</span> '+esc(g.title)+'</div><div class="gap-desc">'+esc(g.desc)+'</div><div class="meta-line"><span>置信度：'+esc(g.confidence)+'</span><span>证据：'+evCount+' 条</span><span>'+esc(g.reason||'')+'</span></div><div class="gap-actions"><button class="btn ghost small" data-ev="'+esc((g.evidence_ids||[])[0]||'')+'" type="button">查看证据</button><button class="btn danger small" data-del="'+esc(g.id)+'" type="button">删除</button></div></div></div></div>';
+    }).join('')+'</div>';
+    updateGapCount(); updateUndoBtn();
+  }
+  function updateGapCount(){ $('#gapCount').textContent = '已选 '+S.selected.size+' 条'; }
+  function updateUndoBtn(){ const btn=$('#undoBtn'); if(btn) btn.disabled = !S.undo.length; }
+  function pushUndo(label){
+    S.undo.push({label:label,gaps:JSON.parse(JSON.stringify(S.gaps)),selected:Array.from(S.selected)});
+    if (S.undo.length>10) S.undo.shift();
+    updateUndoBtn();
+  }
+  function undoGaps(){
+    const snap=S.undo.pop(); if (!snap) return;
+    S.gaps=snap.gaps; S.selected=new Set(snap.selected);
+    renderGaps(); persistGaps(); updateUndoBtn(); toast('已撤销：'+snap.label,'ok');
+  }
+  async function persistGaps(){
+    if (!S.project) return;
+    try {
+      await api('/api/projects/'+pid()+'/gaps',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({gaps:S.gaps,selected_gap_ids:Array.from(S.selected)})});
+      setSave('已保存');
+    } catch(e){ toast('保存缺口选择失败：'+e.message,'error'); }
+  }
+  async function showEvidence(eid){
+    if (!eid){ toast('该缺口没有证据','error'); return; }
+    try {
+      const data = await api('/api/projects/'+pid()+'/evidence/'+encodeURIComponent(eid));
+      const e = data.evidence;
+      openModal('原文证据 · '+e.doc_filename,
+        '<div class="evidence-meta"><span>文件：'+esc(e.doc_filename)+'</span><span>第 '+e.page+' 页</span><span>第 '+e.paragraph+' 段</span><span>章节：'+esc(e.section)+'</span><span>类型：'+esc(e.type_hint)+'</span></div><div class="evidence-quote">“'+esc(e.quote)+'”</div><div class="evidence-note">该证据来自解析出的原文；正式使用前请对照 PDF 原文核对。</div>',
+        '<button class="btn ghost" type="button" data-close="1">关闭</button>');
+    } catch(e){ toast(e.message,'error'); }
+  }
+  function selectAll(){ S.gaps.forEach(g=>S.selected.add(g.id)); renderGaps(); persistGaps(); }
+  function clearSel(){ S.selected.clear(); renderGaps(); persistGaps(); }
+  function mergeSelected(){
+    const ids = Array.from(S.selected);
+    if (ids.length < 2){ toast('请至少选择 2 条缺口','error'); return; }
+    const first = S.gaps.find(g=>g.id===ids[0]);
+    const rest = S.gaps.filter(g=>ids.includes(g.id) && g.id!==first.id);
+    pushUndo('合并缺口');
+    first.desc = (first.desc+'；合并：'+rest.map(g=>g.desc).join('；')).slice(0,700);
+    first.evidence_ids = Array.from(new Set((first.evidence_ids||[]).concat(...rest.map(g=>g.evidence_ids||[]))));
+    first.reason = '合并 '+ids.length+' 条缺口；证据 '+first.evidence_ids.length+' 条';
+    S.gaps = S.gaps.filter(g=>!rest.some(r=>r.id===g.id));
+    S.selected = new Set([first.id]);
+    renderGaps(); persistGaps(); toast('已合并 '+ids.length+' 条缺口','ok');
+  }
+  function deleteGap(id){
+    confirmModal('删除缺口','删除后可通过“撤销”恢复；确定删除？',()=>{
+      pushUndo('删除缺口');
+      S.gaps = S.gaps.filter(g=>g.id!==id); S.selected.delete(id);
+      renderGaps(); persistGaps(); toast('已删除缺口');
+    });
+  }
+  function renderMatrix(){
+    const rows = S.project.matrix || [];
+    $('#matrixBody').innerHTML = rows.map(m=>'<tr><td class="doc">'+esc(m.title)+'<div class="muted small">'+esc(m.year||'')+'</div></td><td>'+esc(m.research_question||'—')+'<div class="muted small">'+esc(m.method||'')+'</div></td><td>'+esc(m.conclusion||'—')+'</td><td class="'+(m.empty?'cell-empty':'')+'">'+esc(m.limitations||'—')+'</td></tr>').join('');
+  }
+  async function generateCards(){
+    if (!S.selected.size){ toast('请先选择至少 1 条缺口','error'); return; }
+    const btn = $('#generateCardsBtn'); btn.disabled=true; btn.textContent='生成中…';
+    try {
+      const data = await api('/api/projects/'+pid()+'/topics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gap_ids:Array.from(S.selected)})});
+      S.project = data.project; S.cards = data.cards || [];
+      S.maxStep = Math.max(S.maxStep,4); S.step=4; renderStep(); renderCards(); setSave('已生成');
+      toast('已生成 '+S.cards.length+' 张选题卡','ok');
+    } catch(e){ toast(e.message,'error'); }
+    finally { btn.disabled=false; btn.textContent='生成选题卡 →'; }
+  }
+
+  // ---- step 4 ----
+  function renderCards(){
+    const area = $('#cardsArea'); $('#cardCount').textContent = S.cards.length+' 张卡';
+    if (!S.cards.length){ area.innerHTML = '<div class="empty"><div class="big">▦</div><div>还没有选题卡。先回到缺口页选择至少 1 条缺口。</div></div>'; return; }
+    area.innerHTML = '<div class="cards">'+S.cards.map((c,i)=>'<div class="topic-card" data-card="'+esc(c.id)+'"><div class="topic-head"><div><div class="idx">选题卡 '+(i+1)+' · '+esc(c.gap_source||'')+'</div><h3>'+esc(c.title)+'</h3></div><span class="status '+(c.status==='已保存'?'success':'')+'">'+esc(c.status||'草稿')+'</span></div><div class="topic-grid"><div class="field full"><label>题目（2–3 个备选）</label><input class="input" data-field="title" value="'+esc(c.title)+'"></div><div class="field full"><label>研究问题</label><textarea data-field="question">'+esc(c.question)+'</textarea></div><div class="field"><label>创新点（相对本批文献）</label><textarea data-field="innovation">'+esc(c.innovation)+'</textarea></div><div class="field"><label>研究设计建议</label><textarea data-field="design">'+esc(c.design)+'</textarea></div><div class="field"><label>可行性</label><textarea data-field="feasibility">'+esc(c.feasibility)+'</textarea></div><div class="field"><label>风险与替代方案</label><textarea data-field="risks">'+esc(c.risks)+'</textarea></div><div class="field full"><label>待验证关键词（≥3 个）</label><input class="input" data-field="keywords" value="'+esc(c.keywords)+'"></div></div><div class="gap-actions"><button class="btn ghost small" data-card-ev="'+esc(c.id)+'" type="button">查看来源证据</button><button class="btn soft small" data-card-save="'+esc(c.id)+'" type="button">保存这张</button></div></div>').join('')+'</div>';
+  }
+  function syncCardFromInput(cardEl){
+    const id = cardEl.dataset.card;
+    const c = S.cards.find(x=>x.id===id); if (!c) return;
+    cardEl.querySelectorAll('[data-field]').forEach(el=>{ c[el.dataset.field] = el.value; });
+    c.status = '已修改';
+    const st = cardEl.querySelector('.status'); if (st){ st.textContent='已修改'; st.className='status'; }
+  }
+  async function saveCard(id){
+    const cardEl = document.querySelector('[data-card="'+id+'"]'); if (cardEl) syncCardFromInput(cardEl);
+    const c = S.cards.find(x=>x.id===id); if (!c) return;
+    if (!c.title.trim() || !c.question.trim()){ toast('题目和研究问题不能为空','error'); return; }
+    try {
+      const data = await api('/api/projects/'+pid()+'/topics/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)});
+      Object.assign(c,data.card); renderCards(); toast('已保存选题卡','ok'); setSave('已保存');
+    } catch(e){ toast(e.message,'error'); }
+  }
+  function cardEvidence(id){
+    const c = S.cards.find(x=>x.id===id); if (!c){ toast('找不到选题卡','error'); return; }
+    const g = S.gaps.find(x=>(c.gap_ids||[]).includes(x.id));
+    if (!g){ toast('找不到来源缺口','error'); return; }
+    showEvidence((g.evidence_ids||[])[0]);
+  }
+  function regenerate(){
+    if (!S.cards.length){ toast('还没有选题卡','error'); return; }
+    confirmModal('重新生成选题卡','会覆盖当前编辑；是否继续？',async()=>{
+      try {
+        const data = await api('/api/projects/'+pid()+'/topics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gap_ids:Array.from(S.selected)})});
+        S.project=data.project; S.cards=data.cards||[]; renderCards(); toast('已重新生成','ok');
+      } catch(e){ toast(e.message,'error'); }
+    });
+  }
+
+  // ---- step 5 ----
+  function renderExport(){
+    const c = (S.project && S.project.coverage) || {};
+    $('#exportSummary').innerHTML = '<span class="chip ok">成功 '+(c.success||0)+' 篇</span><span class="chip bad">失败 '+(c.failed||0)+' 篇</span><span class="chip">缺口 '+S.gaps.length+' 条</span><span class="chip">选题卡 '+S.cards.length+' 张</span>';
+    document.querySelectorAll('input[name="fmt"]').forEach(r=>r.checked = r.value===S.exportFormat);
+    $('#expGaps').checked=S.exportSections.gaps; $('#expCards').checked=S.exportSections.cards; $('#expDocs').checked=S.exportSections.docs; $('#expEvidence').checked=S.exportSections.evidence; $('#expCoverage').checked=S.exportSections.coverage;
+  }
+  function syncAllCards(){
+    document.querySelectorAll('[data-card]').forEach(el=>syncCardFromInput(el));
+  }
+  function exportPayload(){
+    if (!S.cards.length){ toast('请先生成选题卡','error'); return null; }
+    const bad = S.cards.find(c=>!String(c.title||'').trim() || !String(c.question||'').trim());
+    if (bad){ toast('有选题卡题目/研究问题为空，请先补充并保存','error'); return null; }
+    const any = Object.values(S.exportSections).some(Boolean);
+    if (!any){ toast('请至少选择一项导出内容','error'); return null; }
+    return {format:S.exportFormat, sections:S.exportSections};
+  }
+  async function prepareExport(){
+    syncAllCards();
+    const payload=exportPayload(); if (!payload) return null;
+    for (const c of S.cards){
+      try {
+        const data = await api('/api/projects/'+pid()+'/topics/'+encodeURIComponent(c.id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)});
+        Object.assign(c,data.card);
+      } catch(e){ toast('保存选题卡失败：'+e.message,'error'); return null; }
+    }
+    return payload;
+  }
+  async function preview(){
+    const payload=await prepareExport(); if (!payload) return;
+    try {
+      const data = await api('/api/projects/'+pid()+'/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      openModal('导出预览 · '+(payload.format==='word'?'Word':'Markdown'),
+        '<div class="small muted" style="margin-bottom:8px">文件名：'+esc(data.filename)+'（预览为源内容；下载后用对应软件打开）</div><pre class="preview">'+esc(data.content.slice(0,12000))+'</pre>',
+        '<button class="btn ghost" type="button" data-close="1">关闭</button>');
+    } catch(e){ toast(e.message,'error'); }
+  }
+  async function download(){
+    const payload=await prepareExport(); if (!payload) return;
+    try {
+      const data = await api('/api/projects/'+pid()+'/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const a = document.createElement('a'); a.href=data.url; a.download=data.filename; document.body.appendChild(a); a.click(); a.remove();
+      toast('已生成并下载：'+data.filename,'ok'); setSave('已导出');
+    } catch(e){ toast(e.message,'error'); }
+  }
+
+  // ---- bind ----
+  function bind(){
+    document.querySelectorAll('#stepNav .step-btn').forEach(btn=>btn.addEventListener('click',()=>go(Number(btn.dataset.step))));
+    $('#reloadBtn').addEventListener('click',()=>location.reload());
+    $('#step1Next').addEventListener('click',()=>createProject(false));
+    $('#sampleProjectBtn').addEventListener('click',()=>{fillSample();createProject(true);});
+    $('#dropzone').addEventListener('click',()=>$('#fileInput').click());
+    $('#dropzone').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#fileInput').click();}});
+    $('#dropzone').addEventListener('dragover',e=>{e.preventDefault();$('#dropzone').style.borderColor='var(--accent)';});
+    $('#dropzone').addEventListener('dragleave',()=>{$('#dropzone').style.borderColor='#b7c3d0';});
+    $('#dropzone').addEventListener('drop',e=>{e.preventDefault();$('#dropzone').style.borderColor='#b7c3d0';uploadFiles(e.dataTransfer.files);});
+    $('#fileInput').addEventListener('change',e=>{uploadFiles(e.target.files);e.target.value='';});
+    $('#fileList').addEventListener('click',e=>{const btn=e.target.closest('[data-remove-file]');if(btn)removeFile(btn.dataset.removeFile);});
+    $('#loadSamplesBtn').addEventListener('click',loadSamples);
+    $('#clearFilesBtn').addEventListener('click',clearFiles);
+    $('#parseBtn').addEventListener('click',parseFiles);
+    $('#step2Back').addEventListener('click',()=>go(1));
+    $('#step2Next').addEventListener('click',()=>{if(!S.project||!S.project.coverage||!S.project.coverage.success){toast('没有成功解析的文献','error');return;}S.maxStep=Math.max(S.maxStep,3);go(3);});
+    $('#generateGapsBtn').addEventListener('click',()=>generateGaps(false));
+    $('#selectAllBtn').addEventListener('click',selectAll);
+    $('#clearSelBtn').addEventListener('click',clearSel);
+    $('#mergeBtn').addEventListener('click',mergeSelected);
+    $('#undoBtn').addEventListener('click',undoGaps);
+    $('#matrixBtn').addEventListener('click',()=>{S.matrixOpen=!S.matrixOpen;$('#matrixArea').style.display=S.matrixOpen?'block':'none';$('#matrixBtn').textContent=S.matrixOpen?'收起证据矩阵':'展开证据矩阵';if(S.matrixOpen)renderMatrix();});
+    $('#gapArea').addEventListener('change',e=>{const cb=e.target.closest('[data-check]');if(!cb)return;if(cb.checked)S.selected.add(cb.dataset.check);else S.selected.delete(cb.dataset.check);updateGapCount();document.querySelectorAll('.gap-card').forEach(c=>c.classList.toggle('selected',S.selected.has(c.dataset.gap)));persistGaps();});
+    $('#gapArea').addEventListener('click',e=>{const ev=e.target.closest('[data-ev]');if(ev){showEvidence(ev.dataset.ev);return;}const del=e.target.closest('[data-del]');if(del)deleteGap(del.dataset.del);});
+    $('#step3Back').addEventListener('click',()=>go(2));
+    $('#generateCardsBtn').addEventListener('click',generateCards);
+    $('#cardsArea').addEventListener('input',e=>{const card=e.target.closest('[data-card]');if(card)syncCardFromInput(card);});
+    $('#cardsArea').addEventListener('click',e=>{const save=e.target.closest('[data-card-save]');if(save){saveCard(save.dataset.cardSave);return;}const ev=e.target.closest('[data-card-ev]');if(ev)cardEvidence(ev.dataset.cardEv);});
+    $('#regenerateBtn').addEventListener('click',regenerate);
+    $('#step4Back').addEventListener('click',()=>go(3));
+    $('#step4Next').addEventListener('click',()=>{if(!S.cards.length){toast('请先生成选题卡','error');return;}S.maxStep=Math.max(S.maxStep,5);S.step=5;renderExport();renderStep();});
+    $('#step5Back').addEventListener('click',()=>go(4));
+    document.querySelectorAll('input[name="fmt"]').forEach(r=>r.addEventListener('change',e=>{S.exportFormat=e.target.value;}));
+    [['expGaps','gaps'],['expCards','cards'],['expDocs','docs'],['expEvidence','evidence'],['expCoverage','coverage']].forEach(([id,key])=>$('#'+id).addEventListener('change',e=>{S.exportSections[key]=e.target.checked;}));
+    $('#previewBtn').addEventListener('click',preview);
+    $('#downloadBtn').addEventListener('click',download);
+    $('#modalClose').addEventListener('click',closeModal);
+    $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+    $('#modalActions').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+  }
+  bind(); renderStep(); renderFiles(); renderExport();
+})();
+</script>
+</body>
+</html>

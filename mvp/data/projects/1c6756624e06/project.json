@@ -1,0 +1,776 @@
+{
+  "id": "1c6756624e06",
+  "name": "示例：AI 采用对就业结构的影响",
+  "direction": "AI 采用对就业结构的影响",
+  "discipline": "工程管理 / 管理学",
+  "language": "中英混合（英文略多）",
+  "doc_type": "期刊论文",
+  "created_at": "2026-12-05 23:50:59",
+  "version": "v0.3",
+  "files": [
+    {
+      "id": "fc4e290b566",
+      "filename": "sample_01_ai_employment.txt",
+      "path": "data/projects/1c6756624e06/files/fc4e290b566_sample_01_ai_employment.txt",
+      "size": 1776,
+      "format": "txt"
+    },
+    {
+      "id": "fd096e7915e",
+      "filename": "sample_02_genai_knowledge.txt",
+      "path": "data/projects/1c6756624e06/files/fd096e7915e_sample_02_genai_knowledge.txt",
+      "size": 1752,
+      "format": "txt"
+    },
+    {
+      "id": "f2f9dad6f3d",
+      "filename": "sample_03_firm_performance.txt",
+      "path": "data/projects/1c6756624e06/files/f2f9dad6f3d_sample_03_firm_performance.txt",
+      "size": 1568,
+      "format": "txt"
+    },
+    {
+      "id": "f5ae929e72c",
+      "filename": "sample_04_sme_china.txt",
+      "path": "data/projects/1c6756624e06/files/f5ae929e72c_sample_04_sme_china.txt",
+      "size": 1620,
+      "format": "txt"
+    }
+  ],
+  "docs": [
+    {
+      "id": "fc4e290b566",
+      "filename": "sample_01_ai_employment.txt",
+      "format": "txt",
+      "size": 1776,
+      "path": "data/projects/1c6756624e06/files/fc4e290b566_sample_01_ai_employment.txt",
+      "title": "sample_01_ai_employment",
+      "status": "parsed",
+      "pages": 1,
+      "blocks": [
+        {
+          "page": 1,
+          "paragraph": 1,
+          "text": "人工智能与就业结构：区域差异研究（示例一）",
+          "section": "body"
+        },
+        {
+          "page": 1,
+          "paragraph": 3,
+          "text": "本文使用省级面板数据考察人工智能采用对就业结构的影响。研究发现，人工智能采用对制造业就业有显著替代效应，但对服务业就业的影响并不显著。现有文献多聚焦制造业，对服务业与平台就业的异质性讨论不足。",
+          "section": "abstract"
+        },
+        {
+          "page": 1,
+          "paragraph": 5,
+          "text": "人工智能技术正在改变劳动力市场的任务结构。已有研究主要关注职业层面的替代风险，较少区分平台就业与常规服务业的差异。这一区分对于理解新就业形态具有重要意义。",
+          "section": "introduction"
+        },
+        {
+          "page": 1,
+          "paragraph": 7,
+          "text": "本文使用 2015—2023 年省级面板数据，以工业机器人安装密度作为人工智能采用的代理变量，控制经济发展水平、产业结构与人口结构。研究方法以固定效应回归为主，并辅以分组检验。",
+          "section": "method"
+        },
+        {
+          "page": 1,
+          "paragraph": 9,
+          "text": "基准回归显示，人工智能采用对制造业就业的替代效应显著，对服务业就业的系数不显著。分组检验发现，平台就业与常规服务业的差异可能被总体回归掩盖。不同地区的结果存在明显差异。",
+          "section": "results"
+        },
+        {
+          "page": 1,
+          "paragraph": 11,
+          "text": "本文的结论与部分既有研究不一致，现有文献对人工智能与就业结构的关系仍存在争议。一种解释是测量口径不同，另一种解释是服务业内部异质性。未来研究需要更细的任务层面数据。",
+          "section": "discussion"
+        },
+        {
+          "page": 1,
+          "paragraph": 13,
+          "text": "本文的样本集中在省级层面，缺少平台就业与常规服务业的微观样本，样本代表性有限。由于数据限制，本文未能识别任务层面的替代与互补机制。未来研究可以结合平台从业者调查与任务编码，进一步检验服务业内部的异质性。后续研究还应关注不同制度情境下的边界条件。",
+          "section": "limitations"
+        }
+      ]
+    },
+    {
+      "id": "fd096e7915e",
+      "filename": "sample_02_genai_knowledge.txt",
+      "format": "txt",
+      "size": 1752,
+      "path": "data/projects/1c6756624e06/files/fd096e7915e_sample_02_genai_knowledge.txt",
+      "title": "sample_02_genai_knowledge",
+      "status": "parsed",
+      "pages": 1,
+      "blocks": [
+        {
+          "page": 1,
+          "paragraph": 1,
+          "text": "生成式人工智能对知识型岗位的影响：文献综述（示例二）",
+          "section": "body"
+        },
+        {
+          "page": 1,
+          "paragraph": 3,
+          "text": "This review examines how generative AI affects knowledge work. Most studies remain at the occupational level and provide limited evidence on task-level substitution and augmentation. The literature lacks a consistent task taxonomy, which makes findings difficult to compare.",
+          "section": "abstract"
+        },
+        {
+          "page": 1,
+          "paragraph": 5,
+          "text": "Generative AI tools are rapidly diffusing into knowledge-intensive occupations. Prior work often treats occupations as homogeneous units, ignoring variation in tasks within the same occupation. This is a major limitation for understanding which tasks are augmented and which are replaced.",
+          "section": "introduction"
+        },
+        {
+          "page": 1,
+          "paragraph": 7,
+          "text": "We reviewed 68 studies published between 2020 and 2025. Studies were coded by occupation, task, data source, and outcome. The sample is concentrated in English-language journals and in a small number of high-income countries.",
+          "section": "method"
+        },
+        {
+          "page": 1,
+          "paragraph": 9,
+          "text": "The reviewed studies report mixed findings. Some studies find productivity gains, while others find no significant effect. The evidence on task-level effects is insufficient, and the samples are often small and non-representative.",
+          "section": "results"
+        },
+        {
+          "page": 1,
+          "paragraph": 11,
+          "text": "A key gap is the lack of longitudinal evidence on how task structures change after generative AI adoption. Existing data are mostly cross-sectional, and causal identification remains weak. Future research should combine job postings, task surveys, and employer interviews.",
+          "section": "discussion"
+        },
+        {
+          "page": 1,
+          "paragraph": 13,
+          "text": "This review is limited by the available literature: the sample excludes non-English studies and gray literature. The coding of tasks relies on author descriptions, which vary across studies. Future work should develop a shared task taxonomy and test it across occupations and countries.",
+          "section": "limitations"
+        }
+      ]
+    },
+    {
+      "id": "f2f9dad6f3d",
+      "filename": "sample_03_firm_performance.txt",
+      "format": "txt",
+      "size": 1568,
+      "path": "data/projects/1c6756624e06/files/f2f9dad6f3d_sample_03_firm_performance.txt",
+      "title": "sample_03_firm_performance",
+      "status": "parsed",
+      "pages": 1,
+      "blocks": [
+        {
+          "page": 1,
+          "paragraph": 1,
+          "text": "AI 采用与企业绩效：证据与争议（示例三）",
+          "section": "body"
+        },
+        {
+          "page": 1,
+          "paragraph": 3,
+          "text": "人工智能采用能否提升企业绩效，现有研究结论并不一致。部分研究发现正向效应，部分研究发现负向或不显著效应。调节因素与情境边界尚未得到充分检验。",
+          "section": "abstract"
+        },
+        {
+          "page": 1,
+          "paragraph": 5,
+          "text": "企业层面的 AI 采用研究近年来快速增长。然而，不同研究对绩效的测量、样本与识别策略差异很大，导致结论难以比较。本文对这一争议进行梳理。",
+          "section": "introduction"
+        },
+        {
+          "page": 1,
+          "paragraph": 7,
+          "text": "本文采用 meta 分析，检索并编码了 42 项企业层面研究。编码变量包括行业、企业规模、数字化基础、绩效指标与识别策略。由于原始研究的设计差异较大，因果解释需要谨慎。",
+          "section": "method"
+        },
+        {
+          "page": 1,
+          "paragraph": 9,
+          "text": "整体来看，AI 采用与企业绩效呈正相关，但异质性很大。制造业与服务业的结果不同，大企业与中小企业的结果也不同。部分研究的结论相互矛盾，现有证据不足以支持普遍性结论。",
+          "section": "results"
+        },
+        {
+          "page": 1,
+          "paragraph": 11,
+          "text": "一个可能的原因是调节因素未被充分检验。行业、规模、管理能力与数字化基础都可能影响 AI 采用的效果。另一个原因是绩效指标不同，短期财务指标与长期创新指标可能给出不同答案。",
+          "section": "discussion"
+        },
+        {
+          "page": 1,
+          "paragraph": 13,
+          "text": "本文的 meta 分析受限于原始研究的质量与可比性，样本以英文期刊为主，存在发表偏倚。未来研究应使用统一的绩效测量与更清晰的识别策略，并检验行业与规模等调节因素。后续研究还需要关注中小企业与转型经济体的情境。",
+          "section": "limitations"
+        }
+      ]
+    },
+    {
+      "id": "f5ae929e72c",
+      "filename": "sample_04_sme_china.txt",
+      "format": "txt",
+      "size": 1620,
+      "path": "data/projects/1c6756624e06/files/f5ae929e72c_sample_04_sme_china.txt",
+      "title": "sample_04_sme_china",
+      "status": "parsed",
+      "pages": 1,
+      "blocks": [
+        {
+          "page": 1,
+          "paragraph": 1,
+          "text": "中小企业数字化转型与就业：中国情境（示例四）",
+          "section": "body"
+        },
+        {
+          "page": 1,
+          "paragraph": 3,
+          "text": "本文考察中小企业数字化转型对就业的影响。现有研究多关注大企业与平台企业，中小企业样本明显不足。中国情境下的测量工具与制度背景也需要进一步本土化。",
+          "section": "abstract"
+        },
+        {
+          "page": 1,
+          "paragraph": 5,
+          "text": "中小企业在就业创造中具有重要地位，但其数字化转型的就业效应仍不清楚。已有研究使用的样本多来自上市公司或大型平台，外部效度有限。本文尝试补充中小企业证据。",
+          "section": "introduction"
+        },
+        {
+          "page": 1,
+          "paragraph": 7,
+          "text": "本文采用多案例研究，选取 12 家制造业中小企业进行访谈与现场观察。研究关注数字化投入、岗位调整与技能需求的变化。由于样本量较小，结论主要用于理论拓展而非统计推断。",
+          "section": "method"
+        },
+        {
+          "page": 1,
+          "paragraph": 9,
+          "text": "案例显示，数字化转型在短期带来岗位调整，长期效果不确定。部分企业增加了技术岗位，减少了常规岗位；另一些企业则保持稳定。不同企业的管理能力与数字化基础差异较大。",
+          "section": "results"
+        },
+        {
+          "page": 1,
+          "paragraph": 11,
+          "text": "本文的发现说明，中小企业不能被视为同质群体。行业、规模与区域制度环境可能调节数字化转型的就业效应。现有研究对这一异质性关注不足，相关证据仍然有限。",
+          "section": "discussion"
+        },
+        {
+          "page": 1,
+          "paragraph": 13,
+          "text": "本文的样本量较小，且集中在制造业，研究结论的外部效度有限。访谈数据可能存在回忆偏差，未能覆盖全部岗位类型。未来研究应扩大样本，结合公开数据与追踪调查，检验中国情境下的本土化测量。后续研究还应比较不同区域与行业的边界条件。",
+          "section": "limitations"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "doc_id": "fc4e290b566",
+      "quote": "现有文献多聚焦制造业，对服务业与平台就业的异质性讨论不足。",
+      "page": 1,
+      "paragraph": 3,
+      "section": "abstract",
+      "type_hint": "A",
+      "score": 3.5
+    },
+    {
+      "id": "e2",
+      "doc_id": "fc4e290b566",
+      "quote": "本文的结论与部分既有研究不一致，现有文献对人工智能与就业结构的关系仍存在争议。",
+      "page": 1,
+      "paragraph": 11,
+      "section": "discussion",
+      "type_hint": "C",
+      "score": 1.0
+    },
+    {
+      "id": "e3",
+      "doc_id": "fc4e290b566",
+      "quote": "未来研究需要更细的任务层面数据。",
+      "page": 1,
+      "paragraph": 11,
+      "section": "discussion",
+      "type_hint": "A",
+      "score": 3.0
+    },
+    {
+      "id": "e4",
+      "doc_id": "fc4e290b566",
+      "quote": "本文的样本集中在省级层面，缺少平台就业与常规服务业的微观样本，样本代表性有限。",
+      "page": 1,
+      "paragraph": 13,
+      "section": "limitations",
+      "type_hint": "B",
+      "score": 4.0
+    },
+    {
+      "id": "e5",
+      "doc_id": "fc4e290b566",
+      "quote": "未来研究可以结合平台从业者调查与任务编码，进一步检验服务业内部的异质性。",
+      "page": 1,
+      "paragraph": 13,
+      "section": "limitations",
+      "type_hint": "A",
+      "score": 4.0
+    },
+    {
+      "id": "e6",
+      "doc_id": "fc4e290b566",
+      "quote": "后续研究还应关注不同制度情境下的边界条件。",
+      "page": 1,
+      "paragraph": 13,
+      "section": "limitations",
+      "type_hint": "A",
+      "score": 4.0
+    },
+    {
+      "id": "e7",
+      "doc_id": "fd096e7915e",
+      "quote": "This is a major limitation for understanding which tasks are augmented and which are replaced.",
+      "page": 1,
+      "paragraph": 5,
+      "section": "introduction",
+      "type_hint": "A",
+      "score": 3.0
+    },
+    {
+      "id": "e8",
+      "doc_id": "fd096e7915e",
+      "quote": "The sample is concentrated in English-language journals and in a small number of high-income countries.",
+      "page": 1,
+      "paragraph": 7,
+      "section": "method",
+      "type_hint": "B",
+      "score": 2.5
+    },
+    {
+      "id": "e9",
+      "doc_id": "fd096e7915e",
+      "quote": "The evidence on task-level effects is insufficient, and the samples are often small and non-representative.",
+      "page": 1,
+      "paragraph": 9,
+      "section": "results",
+      "type_hint": "B",
+      "score": 3.0
+    },
+    {
+      "id": "e10",
+      "doc_id": "fd096e7915e",
+      "quote": "Future research should combine job postings, task surveys, and employer interviews.",
+      "page": 1,
+      "paragraph": 11,
+      "section": "discussion",
+      "type_hint": "A",
+      "score": 3.0
+    },
+    {
+      "id": "e11",
+      "doc_id": "fd096e7915e",
+      "quote": "This review is limited by the available literature: the sample excludes non-English studies and gray literature.",
+      "page": 1,
+      "paragraph": 13,
+      "section": "limitations",
+      "type_hint": "B",
+      "score": 3.5
+    },
+    {
+      "id": "e12",
+      "doc_id": "fd096e7915e",
+      "quote": "Future work should develop a shared task taxonomy and test it across occupations and countries.",
+      "page": 1,
+      "paragraph": 13,
+      "section": "limitations",
+      "type_hint": "A",
+      "score": 4.0
+    },
+    {
+      "id": "e13",
+      "doc_id": "f2f9dad6f3d",
+      "quote": "AI 采用与企业绩效：证据与争议（示例三）",
+      "page": 1,
+      "paragraph": 1,
+      "section": "body",
+      "type_hint": "C",
+      "score": 1.0
+    },
+    {
+      "id": "e14",
+      "doc_id": "f2f9dad6f3d",
+      "quote": "人工智能采用能否提升企业绩效，现有研究结论并不一致。",
+      "page": 1,
+      "paragraph": 3,
+      "section": "abstract",
+      "type_hint": "C",
+      "score": 1.0
+    },
+    {
+      "id": "e15",
+      "doc_id": "f2f9dad6f3d",
+      "quote": "调节因素与情境边界尚未得到充分检验。",
+      "page": 1,
+      "paragraph": 3,
+      "section": "abstract",
+      "type_hint": "A",
+      "score": 3.5
+    },
+    {
+      "id": "e16",
+      "doc_id": "f2f9dad6f3d",
+      "quote": "部分研究的结论相互矛盾，现有证据不足以支持普遍性结论。",
+      "page": 1,
+      "paragraph": 9,
+      "section": "results",
+      "type_hint": "A",
+      "score": 3.5
+    },
+    {
+      "id": "e17",
+      "doc_id": "f2f9dad6f3d",
+      "quote": "未来研究应使用统一的绩效测量与更清晰的识别策略，并检验行业与规模等调节因素。",
+      "page": 1,
+      "paragraph": 13,
+      "section": "limitations",
+      "type_hint": "A",
+      "score": 4.0
+    },
+    {
+      "id": "e18",
+      "doc_id": "f2f9dad6f3d",
+      "quote": "后续研究还需要关注中小企业与转型经济体的情境。",
+      "page": 1,
+      "paragraph": 13,
+      "section": "limitations",
+      "type_hint": "A",
+      "score": 4.0
+    },
+    {
+      "id": "e19",
+      "doc_id": "f5ae929e72c",
+      "quote": "现有研究多关注大企业与平台企业，中小企业样本明显不足。",
+      "page": 1,
+      "paragraph": 3,
+      "section": "abstract",
+      "type_hint": "A",
+      "score": 3.5
+    },
+    {
+      "id": "e20",
+      "doc_id": "f5ae929e72c",
+      "quote": "已有研究使用的样本多来自上市公司或大型平台，外部效度有限。",
+      "page": 1,
+      "paragraph": 5,
+      "section": "introduction",
+      "type_hint": "B",
+      "score": 2.5
+    },
+    {
+      "id": "e21",
+      "doc_id": "f5ae929e72c",
+      "quote": "现有研究对这一异质性关注不足，相关证据仍然有限。",
+      "page": 1,
+      "paragraph": 11,
+      "section": "discussion",
+      "type_hint": "A",
+      "score": 4.0
+    },
+    {
+      "id": "e22",
+      "doc_id": "f5ae929e72c",
+      "quote": "本文的样本量较小，且集中在制造业，研究结论的外部效度有限。",
+      "page": 1,
+      "paragraph": 13,
+      "section": "limitations",
+      "type_hint": "B",
+      "score": 3.5
+    },
+    {
+      "id": "e23",
+      "doc_id": "f5ae929e72c",
+      "quote": "未来研究应扩大样本，结合公开数据与追踪调查，检验中国情境下的本土化测量。",
+      "page": 1,
+      "paragraph": 13,
+      "section": "limitations",
+      "type_hint": "A",
+      "score": 4.0
+    },
+    {
+      "id": "e24",
+      "doc_id": "f5ae929e72c",
+      "quote": "后续研究还应比较不同区域与行业的边界条件。",
+      "page": 1,
+      "paragraph": 13,
+      "section": "limitations",
+      "type_hint": "A",
+      "score": 4.0
+    }
+  ],
+  "gaps": [
+    {
+      "id": "g1",
+      "type": "A",
+      "title": "边界条件：作者明确指出的局限/未来研究",
+      "desc": "后续研究还应比较不同区域与行业的边界条件。；后续研究还应关注不同制度情境下的边界条件。",
+      "evidence_ids": [
+        "e24",
+        "e6"
+      ],
+      "confidence": "高",
+      "reason": "基于 2 条证据（2 篇文献）；类型 A；章节 limitations",
+      "keyword": "边界条件",
+      "score": 5.0,
+      "status": "候选",
+      "order": 1
+    },
+    {
+      "id": "g2",
+      "type": "B",
+      "title": "样本：方法/数据/样本/情境空白",
+      "desc": "This review is limited by the available literature: the sample excludes non-English studies and gray literature.",
+      "evidence_ids": [
+        "e11"
+      ],
+      "confidence": "中",
+      "reason": "基于 1 条证据（1 篇文献）；类型 B；章节 limitations",
+      "keyword": "样本",
+      "score": 4.0,
+      "status": "候选",
+      "order": 2
+    },
+    {
+      "id": "g3",
+      "type": "C",
+      "title": "企业绩效：结论矛盾/证据不一致",
+      "desc": "AI 采用与企业绩效：证据与争议（示例三）；人工智能采用能否提升企业绩效，现有研究结论并不一致。；本文的结论与部分既有研究不一致，现有文献对人工智能与就业结构的关系仍存在争议。",
+      "evidence_ids": [
+        "e13",
+        "e14",
+        "e2"
+      ],
+      "confidence": "中",
+      "reason": "基于 3 条证据（2 篇文献）；类型 C；章节 abstract、body、discussion",
+      "keyword": "企业绩效",
+      "score": 2.5,
+      "status": "候选",
+      "order": 3
+    },
+    {
+      "id": "g4",
+      "type": "A",
+      "title": "调节因素：作者明确指出的局限/未来研究",
+      "desc": "未来研究应使用统一的绩效测量与更清晰的识别策略，并检验行业与规模等调节因素。",
+      "evidence_ids": [
+        "e17"
+      ],
+      "confidence": "高",
+      "reason": "基于 1 条证据（1 篇文献）；类型 A；章节 limitations",
+      "keyword": "调节因素",
+      "score": 4.5,
+      "status": "候选",
+      "order": 4
+    },
+    {
+      "id": "g5",
+      "type": "B",
+      "title": "外部效度：方法/数据/样本/情境空白",
+      "desc": "本文的样本集中在省级层面，缺少平台就业与常规服务业的微观样本，样本代表性有限。；本文的样本量较小，且集中在制造业，研究结论的外部效度有限。；已有研究使用的样本多来自上市公司或大型平台，外部效度有限。",
+      "evidence_ids": [
+        "e4",
+        "e22",
+        "e20"
+      ],
+      "confidence": "高",
+      "reason": "基于 3 条证据（2 篇文献）；类型 B；章节 introduction、limitations",
+      "keyword": "外部效度",
+      "score": 4.83,
+      "status": "候选",
+      "order": 5
+    },
+    {
+      "id": "g6",
+      "type": "A",
+      "title": "异质性：作者明确指出的局限/未来研究",
+      "desc": "现有研究对这一异质性关注不足，相关证据仍然有限。",
+      "evidence_ids": [
+        "e21"
+      ],
+      "confidence": "高",
+      "reason": "基于 1 条证据（1 篇文献）；类型 A；章节 discussion",
+      "keyword": "异质性",
+      "score": 4.5,
+      "status": "候选",
+      "order": 6
+    },
+    {
+      "id": "g7",
+      "type": "B",
+      "title": "任务层面：方法/数据/样本/情境空白",
+      "desc": "The evidence on task-level effects is insufficient, and the samples are often small and non-representative.",
+      "evidence_ids": [
+        "e9"
+      ],
+      "confidence": "中",
+      "reason": "基于 1 条证据（1 篇文献）；类型 B；章节 results",
+      "keyword": "任务层面",
+      "score": 3.5,
+      "status": "候选",
+      "order": 7
+    },
+    {
+      "id": "g8",
+      "type": "A",
+      "title": "公开数据：作者明确指出的局限/未来研究",
+      "desc": "未来研究应扩大样本，结合公开数据与追踪调查，检验中国情境下的本土化测量。",
+      "evidence_ids": [
+        "e23"
+      ],
+      "confidence": "高",
+      "reason": "基于 1 条证据（1 篇文献）；类型 A；章节 limitations",
+      "keyword": "公开数据",
+      "score": 4.5,
+      "status": "候选",
+      "order": 8
+    }
+  ],
+  "selected_gap_ids": [],
+  "cards": [
+    {
+      "id": "c1",
+      "gap_ids": [
+        "g1"
+      ],
+      "title": "边界条件：可检验的研究问题 / 面向边界条件的研究设计",
+      "question": "在本批文献中，后续研究还应比较不同区域与行业的边界条件。；后续研究还应关注不同制度情境下的边界条件。 具体在哪些样本、情境或任务上成立？如何用可获取的数据检验？",
+      "gap_source": "边界条件：作者明确指出的局限/未来研究（A，2 条证据）",
+      "innovation": "相对本批文献，聚焦边界条件，补充A类证据，并明确边界条件。",
+      "design": "混合方法：先对 5–10 篇核心文献做证据编码，再用小样本访谈/案例/公开数据验证；对照边界条件的不同情境。",
+      "feasibility": "中等：核心文献已在手；补充数据可通过公开数据或同门访谈获取；预计 2–4 周。",
+      "risks": "样本偏差、证据不足、因果识别；先做预研，必要时缩小范围。",
+      "keywords": "边界条件；研究缺口；证据",
+      "status": "草稿"
+    },
+    {
+      "id": "c2",
+      "gap_ids": [
+        "g2"
+      ],
+      "title": "样本：可检验的研究问题 / 面向样本的研究设计",
+      "question": "在本批文献中，This review is limited by the available literature: the sample excludes non-English studie 具体在哪些样本、情境或任务上成立？如何用可获取的数据检验？",
+      "gap_source": "样本：方法/数据/样本/情境空白（B，1 条证据）",
+      "innovation": "相对本批文献，聚焦样本，补充B类证据，并明确边界条件。",
+      "design": "混合方法：先对 5–10 篇核心文献做证据编码，再用小样本访谈/案例/公开数据验证；对照样本的不同情境。",
+      "feasibility": "中等：核心文献已在手；补充数据可通过公开数据或同门访谈获取；预计 2–4 周。",
+      "risks": "样本偏差、证据不足、因果识别；先做预研，必要时缩小范围。",
+      "keywords": "样本；研究缺口；证据；边界条件",
+      "status": "草稿"
+    },
+    {
+      "id": "c3",
+      "gap_ids": [
+        "g3"
+      ],
+      "title": "企业绩效：可检验的研究问题 / 面向企业绩效的研究设计",
+      "question": "在本批文献中，AI 采用与企业绩效：证据与争议（示例三）；人工智能采用能否提升企业绩效，现有研究结论并不一致。；本文的结论与部分既有研究不一致，现有文献对人工智能与就业结构的关系仍存在争议。 具体在哪些样本、情境或任务上成立？如何用可获取的数据检验？",
+      "gap_source": "企业绩效：结论矛盾/证据不一致（C，3 条证据）",
+      "innovation": "相对本批文献，聚焦企业绩效，补充C类证据，并明确边界条件。",
+      "design": "混合方法：先对 5–10 篇核心文献做证据编码，再用小样本访谈/案例/公开数据验证；对照企业绩效的不同情境。",
+      "feasibility": "中等：核心文献已在手；补充数据可通过公开数据或同门访谈获取；预计 2–4 周。",
+      "risks": "样本偏差、证据不足、因果识别；先做预研，必要时缩小范围。",
+      "keywords": "企业绩效；研究缺口；证据；边界条件",
+      "status": "草稿"
+    },
+    {
+      "id": "c4",
+      "gap_ids": [
+        "g4"
+      ],
+      "title": "调节因素：可检验的研究问题 / 面向调节因素的研究设计",
+      "question": "在本批文献中，未来研究应使用统一的绩效测量与更清晰的识别策略，并检验行业与规模等调节因素。 具体在哪些样本、情境或任务上成立？如何用可获取的数据检验？",
+      "gap_source": "调节因素：作者明确指出的局限/未来研究（A，1 条证据）",
+      "innovation": "相对本批文献，聚焦调节因素，补充A类证据，并明确边界条件。",
+      "design": "混合方法：先对 5–10 篇核心文献做证据编码，再用小样本访谈/案例/公开数据验证；对照调节因素的不同情境。",
+      "feasibility": "中等：核心文献已在手；补充数据可通过公开数据或同门访谈获取；预计 2–4 周。",
+      "risks": "样本偏差、证据不足、因果识别；先做预研，必要时缩小范围。",
+      "keywords": "调节因素；研究缺口；证据；边界条件",
+      "status": "草稿"
+    },
+    {
+      "id": "c5",
+      "gap_ids": [
+        "g5"
+      ],
+      "title": "外部效度：可检验的研究问题 / 面向外部效度的研究设计",
+      "question": "在本批文献中，本文的样本集中在省级层面，缺少平台就业与常规服务业的微观样本，样本代表性有限。；本文的样本量较小，且集中在制造业，研究结论的外部效度有限。；已有研究使用的样本多来自上市公司或大型平 具体在哪些样本、情境或任务上成立？如何用可获取的数据检验？",
+      "gap_source": "外部效度：方法/数据/样本/情境空白（B，3 条证据）",
+      "innovation": "相对本批文献，聚焦外部效度，补充B类证据，并明确边界条件。",
+      "design": "混合方法：先对 5–10 篇核心文献做证据编码，再用小样本访谈/案例/公开数据验证；对照外部效度的不同情境。",
+      "feasibility": "中等：核心文献已在手；补充数据可通过公开数据或同门访谈获取；预计 2–4 周。",
+      "risks": "样本偏差、证据不足、因果识别；先做预研，必要时缩小范围。",
+      "keywords": "外部效度；研究缺口；证据；边界条件",
+      "status": "草稿"
+    }
+  ],
+  "coverage": {
+    "success": 4,
+    "failed": 0,
+    "duplicate": 0,
+    "skipped": 0,
+    "details": [
+      {
+        "file": "sample_01_ai_employment.txt",
+        "status": "success",
+        "reason": "解析成功"
+      },
+      {
+        "file": "sample_02_genai_knowledge.txt",
+        "status": "success",
+        "reason": "解析成功"
+      },
+      {
+        "file": "sample_03_firm_performance.txt",
+        "status": "success",
+        "reason": "解析成功"
+      },
+      {
+        "file": "sample_04_sme_china.txt",
+        "status": "success",
+        "reason": "解析成功"
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "doc_id": "fc4e290b566",
+      "title": "sample_01_ai_employment",
+      "year": "",
+      "research_question": "本文使用省级面板数据考察人工智能采用对就业结构的影响。研究发现，人工智能采用对制造业就业有显著替代效应，但对服务业就业的影响并不显著。现有文献多聚焦制造业，对服务业与平台就业的异质性讨论不足。 人工智能技术正在改变劳动力市场的任务结构。已有研究主要关注职业层面的替代风险，较少区分平台就业与常规服务业的差异。这一区分对于",
+      "method": "本文使用 2015—2023 年省级面板数据，以工业机器人安装密度作为人工智能采用的代理变量，控制经济发展水平、产业结构与人口结构。研究方法以固定效应回归为主，并辅以分组检验。",
+      "conclusion": "本文的结论与部分既有研究不一致，现有文献对人工智能与就业结构的关系仍存在争议。一种解释是测量口径不同，另一种解释是服务业内部异质性。未来研究需要更细的任务层面数据。",
+      "limitations": "现有文献多聚焦制造业，对服务业与平台就业的异质性讨论不足。",
+      "empty": false
+    },
+    {
+      "doc_id": "fd096e7915e",
+      "title": "sample_02_genai_knowledge",
+      "year": "",
+      "research_question": "This review examines how generative AI affects knowledge work. Most studies remain at the occupational level and provide limited evidence on task-level substitu",
+      "method": "We reviewed 68 studies published between 2020 and 2025. Studies were coded by occupation, task, data source, and outcome. The sample is concentrated in English-",
+      "conclusion": "A key gap is the lack of longitudinal evidence on how task structures change after generative AI adoption. Existing data are mostly cross-sectional, and causal ",
+      "limitations": "This is a major limitation for understanding which tasks are augmented and which are replaced.",
+      "empty": false
+    },
+    {
+      "doc_id": "f2f9dad6f3d",
+      "title": "sample_03_firm_performance",
+      "year": "",
+      "research_question": "人工智能采用能否提升企业绩效，现有研究结论并不一致。部分研究发现正向效应，部分研究发现负向或不显著效应。调节因素与情境边界尚未得到充分检验。 企业层面的 AI 采用研究近年来快速增长。然而，不同研究对绩效的测量、样本与识别策略差异很大，导致结论难以比较。本文对这一争议进行梳理。",
+      "method": "本文采用 meta 分析，检索并编码了 42 项企业层面研究。编码变量包括行业、企业规模、数字化基础、绩效指标与识别策略。由于原始研究的设计差异较大，因果解释需要谨慎。",
+      "conclusion": "一个可能的原因是调节因素未被充分检验。行业、规模、管理能力与数字化基础都可能影响 AI 采用的效果。另一个原因是绩效指标不同，短期财务指标与长期创新指标可能给出不同答案。",
+      "limitations": "调节因素与情境边界尚未得到充分检验。",
+      "empty": false
+    },
+    {
+      "doc_id": "f5ae929e72c",
+      "title": "sample_04_sme_china",
+      "year": "",
+      "research_question": "本文考察中小企业数字化转型对就业的影响。现有研究多关注大企业与平台企业，中小企业样本明显不足。中国情境下的测量工具与制度背景也需要进一步本土化。 中小企业在就业创造中具有重要地位，但其数字化转型的就业效应仍不清楚。已有研究使用的样本多来自上市公司或大型平台，外部效度有限。本文尝试补充中小企业证据。",
+      "method": "本文采用多案例研究，选取 12 家制造业中小企业进行访谈与现场观察。研究关注数字化投入、岗位调整与技能需求的变化。由于样本量较小，结论主要用于理论拓展而非统计推断。",
+      "conclusion": "本文的发现说明，中小企业不能被视为同质群体。行业、规模与区域制度环境可能调节数字化转型的就业效应。现有研究对这一异质性关注不足，相关证据仍然有限。",
+      "limitations": "现有研究多关注大企业与平台企业，中小企业样本明显不足。",
+      "empty": false
+    }
+  ],
+  "exported_at": ""
+}

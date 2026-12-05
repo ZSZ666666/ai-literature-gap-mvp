@@ -1,0 +1,284 @@
+{
+  "generated_at": "2026-12-05 23:59:40",
+  "target": "mvp v0.4",
+  "base_url": "http://127.0.0.1:58108",
+  "summary": {
+    "PASS": 36,
+    "BLOCKED": 3
+  },
+  "results": [
+    {
+      "qa": "QA-00",
+      "name": "健康检查",
+      "status": "PASS",
+      "detail": "服务 v0.4 可启动",
+      "evidence": "{'ok': True, 'version': 'v0.4', 'time': '2026-12-05 23:59:33'}"
+    },
+    {
+      "qa": "QA-01",
+      "name": "API-空方向创建",
+      "status": "PASS",
+      "detail": "空方向创建 200；名称为未命名项目",
+      "evidence": "8fe3481e92b6"
+    },
+    {
+      "qa": "QA-05",
+      "name": "API-示例解析",
+      "status": "PASS",
+      "detail": "示例 10 篇解析成功（一键示例链路可跑）",
+      "evidence": "{'success': 10, 'failed': 0, 'duplicate': 0, 'skipped': 0, 'details': [{'file': 'sample_01_ai_employment.txt', 'status': 'success', 'reason': '解析成功'}, {'file': 'sample_02_genai_knowledge.txt', 'status': 'success', 'reason': '解析成功'}, {'file': 'sample_03_firm_performance.txt', 'status': 'success', 'reason': '解析成功'}, {'file': 'sample_04_sme_china.txt', 'status': 'success', 'reason': '解析成功'}, {'file': 'sample_05_service_tasks.txt', 'status': 'success', 'reason': '解析成功'}, {'file': 'sample_06_platform_labor.txt', 'status': 'success', 'reason': '解析成功'}, {'file': 'sample_07_sme_adoption.txt', 'status': 'success', 'reason': '解析成功'}, {'file': 'sample_08_skill_match.txt', 'status': 'success', 'reason': '解析成功'}, {'file': 'sample_09_gender_ai.txt', 'status': 'success', 'reason': '解析成功'}, {'file': 'samp"
+    },
+    {
+      "qa": "QA-05",
+      "name": "API-示例数量",
+      "status": "PASS",
+      "detail": "示例数量 10 篇，在 10–30 范围",
+      "evidence": "added=10"
+    },
+    {
+      "qa": "QA-05",
+      "name": "API-示例一键跑通",
+      "status": "PASS",
+      "detail": "示例缺口 8 条、选题卡 5 张",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-02",
+      "name": "API-上传文件",
+      "status": "PASS",
+      "detail": "上传 13 个文件",
+      "evidence": "200"
+    },
+    {
+      "qa": "QA-03",
+      "name": "PDF 成功集",
+      "status": "PASS",
+      "detail": "文本型 12 篇成功 12，成功率 100.0%",
+      "evidence": "{'success': 12, 'failed': 1, 'duplicate': 0, 'skipped': 0, 'details': [{'file': 'A2_李晓宇叶初升_人工智能的新测度方法及其应用.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'W01_Brynjolfsson等_Canaries_in_the_Coal_Mine_2025.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'N30_机器人应用对就业转移的影响_2025.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'N28_工业机器人的应用如何影响劳动时长_2025.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'N32_人工智能、劳动力任务类型与城市规模工资溢价_2023.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'N02_人工智能发展对中国制造业就业的影响_2023.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'A9_蔡昉_引领人工智能创造更多更高质量就业.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'A8_李力行莫怡青_数字技术演进与就业的性别差异.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'N05_人工智能企业市场势力与劳动收入份额_2025.pdf', 'status':"
+    },
+    {
+      "qa": "QA-17",
+      "name": "API-扫描版提示",
+      "status": "PASS",
+      "detail": "扫描版失败原因：无可分析正文",
+      "evidence": "[{'file': 'A2_李晓宇叶初升_人工智能的新测度方法及其应用.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'W01_Brynjolfsson等_Canaries_in_the_Coal_Mine_2025.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'N30_机器人应用对就业转移的影响_2025.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'N28_工业机器人的应用如何影响劳动时长_2025.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'N32_人工智能、劳动力任务类型与城市规模工资溢价_2023.pdf', 'stat"
+    },
+    {
+      "qa": "QA-04",
+      "name": "API-重复文件",
+      "status": "PASS",
+      "detail": "重复计数 1",
+      "evidence": "{'success': 1, 'failed': 0, 'duplicate': 1, 'skipped': 0, 'details': [{'file': 'A2_李晓宇叶初升_人工智能的新测度方法及其应用.pdf', 'status': 'success', 'reason': '解析成功'}, {'file': 'A2_李晓宇叶初升_人工智能的新测度方法及其应用.pdf', 'status': 'duplicate', 'reason': '同名文件'}]}"
+    },
+    {
+      "qa": "QA-06",
+      "name": "API-缺口生成",
+      "status": "PASS",
+      "detail": "缺口 8 条；类型 ['A', 'B', 'C']；字段完整；无碎片标题",
+      "evidence": "['制造业：作者明确指出的局限/未来研究', '样本量：方法/数据/样本/情境空白', '学历：结论矛盾/证据不一致', '任务：作者明确指出的局限/未来研究', '职业：方法/数据/样本/情境空白', '人工智能：结论矛盾/证据不一致', '收入：作者明确指出的局限/未来研究', '样本：方法/数据/样本/情境空白']"
+    },
+    {
+      "qa": "QA-10",
+      "name": "API-重生成确认",
+      "status": "PASS",
+      "detail": "无 confirm 返回 409；带 confirm 返回 200",
+      "evidence": "409/200"
+    },
+    {
+      "qa": "QA-07",
+      "name": "API-证据锚点",
+      "status": "PASS",
+      "detail": "10/10 证据 quote 在声称页命中",
+      "evidence": "[{'evidence': 'e1', 'file': 'A2_李晓宇叶初升_人工智能的新测度方法及其应用.pdf', 'page': 2, 'found_page': 2, 'quote': '但是，基于任务表现的测度方法需要大量测试人工智能在不同领域完成 的各类任务，其应用受到局限。'}, {'evidence': 'e2', 'file': 'A2_李晓宇叶初升_人工智能的新测度方法及其应用.pdf', 'page': 2, 'found_page': 2, 'quote': '首先，基于能力的测度方法要求综合考虑人 工智能在各类基准测试（Benchmarks）中的表现，但现有'}, {'evidence': 'e3', 'file': 'A2_李晓宇叶初升_人工智能的新测度方法及其应用.pdf', 'page': 2, 'found_page': 2, 'quote': '针对基于能力测度方法的两点缺陷，本文相应做出两点改进：其一，鉴于人工智能 具有类似人的识别、逻辑思维'}, {'evidence': 'e4', 'file': 'A2_李晓宇叶初升_人工智能的新测度方法及其应用.pdf', 'page': 3, 'found_page': 3, 'quote': '不同测度方法对应对人 工智能技术属性和作用机制的不同理解，其适用范围和局限性存在显著差异。'}, {'evidence': 'e5', 'file': 'A2_李晓宇叶初升_人工智能的新测度方法及其应用.pdf', 'page': 5, 'found_page': 5, 'quote': '这种测度方法可以在一定程度上避免主观性带来的误差，能更好地反映人工智 能水平的动态发展，但也有一点不'}, {'evidence': 'e6', 'file': 'A2_李晓宇叶初升_人工智能的新测度方法及其应用."
+    },
+    {
+      "qa": "QA-11",
+      "name": "API-选题卡",
+      "status": "PASS",
+      "detail": "生成 3 张卡；9 字段完整；关键词 ≥3",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-12",
+      "name": "API-编辑选题卡",
+      "status": "PASS",
+      "detail": "标题可改；来源缺口/证据保留",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-12",
+      "name": "API-空标题校验",
+      "status": "PASS",
+      "detail": "空标题返回 400",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-19",
+      "name": "API-待验证关键词",
+      "status": "PASS",
+      "detail": "每卡关键词 ≥3；导出含关键词",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-14",
+      "name": "API-导出",
+      "status": "PASS",
+      "detail": "Markdown/Word 均生成；文件名 AI 对就业结构的影响（自动测试）_缺口与选题_20261205_v0.4.md / AI 对就业结构的影响（自动测试）_缺口与选题_20261205_v0.4.doc",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-15",
+      "name": "API-覆盖说明",
+      "status": "PASS",
+      "detail": "导出含成功/失败/重复与范围声明",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-02",
+      "name": "API-移除/清空文件",
+      "status": "PASS",
+      "detail": "移除 1 个后重置分析；清空后 files 为空",
+      "evidence": "removed=True cleared=True"
+    },
+    {
+      "qa": "QA-17",
+      "name": "API-不支持 .doc",
+      "status": "PASS",
+      "detail": "有可读失败提示，不阻塞",
+      "evidence": "[{'file': 'legacy.doc', 'status': 'failed', 'reason': '不支持的格式'}]"
+    },
+    {
+      "qa": "QA-18",
+      "name": "静态检查-本地运行",
+      "status": "PASS",
+      "detail": "未发现外部 http(s) 调用；数据写 mvp/data",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-20",
+      "name": "全流程时长",
+      "status": "PASS",
+      "detail": "本次自动化全流程 4.1 秒",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-21",
+      "name": "兼容/可访问",
+      "status": "BLOCKED",
+      "detail": "仅验证 Chrome headless；Edge/Word/对比度未测",
+      "evidence": "chrome=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    },
+    {
+      "qa": "QA-13",
+      "name": "选题卡质量 rubric",
+      "status": "BLOCKED",
+      "detail": "需导师/同门按 5 分制评分",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-16",
+      "name": "新手可用性",
+      "status": "BLOCKED",
+      "detail": "需 2–3 名同门观察；自动化仅覆盖首用路径",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-01",
+      "name": "UI-初始首用入口",
+      "status": "PASS",
+      "detail": "后 4 步置灰；方向标为选填；示例按钮可见",
+      "evidence": "{'disabled': 4, 'label': '选题方向 / 关键词（选填）', 'sample': '先看示例（推荐）', 'next': '上传我的文献 →'}"
+    },
+    {
+      "qa": "QA-05",
+      "name": "UI-一键示例",
+      "status": "PASS",
+      "detail": "一键到第 4 步；5 张卡；仅第 5 步置灰；进度弹窗关闭",
+      "evidence": "{'cards': 5, 'disabled': 1, 'toast': '示例已跑完：8 条缺口、5 张选题卡', 'modalHidden': True, 'coverage': '成功 10失败 0重复 0'}"
+    },
+    {
+      "qa": "QA-01",
+      "name": "UI-空方向创建",
+      "status": "PASS",
+      "detail": "方向留空创建成功，侧栏显示未命名项目",
+      "evidence": "未命名项目"
+    },
+    {
+      "qa": "QA-03",
+      "name": "UI-示例解析",
+      "status": "PASS",
+      "detail": "示例 10 篇解析成功",
+      "evidence": "成功 10失败 0重复 0"
+    },
+    {
+      "qa": "QA-06",
+      "name": "UI-下一步自动缺口",
+      "status": "PASS",
+      "detail": "下一步自动生成缺口并进入第 3 步",
+      "evidence": "gaps=8 已选 8 条"
+    },
+    {
+      "qa": "QA-09",
+      "name": "UI-自动全选",
+      "status": "PASS",
+      "detail": "8 条缺口默认全选",
+      "evidence": "已选 8 条"
+    },
+    {
+      "qa": "QA-07",
+      "name": "UI-证据弹窗",
+      "status": "PASS",
+      "detail": "证据弹窗显示原文与页码/段落",
+      "evidence": "quote=“未来研究应利用准自然实验与纵向数据，检验区域差异的边界条件。” meta=文件：sample_10_region_ai.txt第 1 页第 13 段章节：limitations类型：A"
+    },
+    {
+      "qa": "QA-08",
+      "name": "UI-4 列矩阵",
+      "status": "PASS",
+      "detail": "矩阵 4 列表头齐全；金标未验",
+      "evidence": "文献|研究问题与方法|主要结论|局限与未来研究"
+    },
+    {
+      "qa": "QA-09",
+      "name": "UI-删除/撤销",
+      "status": "PASS",
+      "detail": "删除 1 条后撤销恢复",
+      "evidence": "before=8"
+    },
+    {
+      "qa": "QA-10",
+      "name": "UI-重生成确认",
+      "status": "PASS",
+      "detail": "已有缺口时出现覆盖确认",
+      "evidence": "重新生成缺口"
+    },
+    {
+      "qa": "QA-11",
+      "name": "UI-生成选题卡",
+      "status": "PASS",
+      "detail": "生成 5 张卡并进入第 4 步",
+      "evidence": ""
+    },
+    {
+      "qa": "QA-14",
+      "name": "UI-导出预览",
+      "status": "PASS",
+      "detail": "第 5 步预览可打开",
+      "evidence": "成功 10 篇失败 0 篇缺口 8 条选题卡 5 张"
+    },
+    {
+      "qa": "QA-12",
+      "name": "UI-编辑卡后去导出",
+      "status": "PASS",
+      "detail": "编辑标题后进入导出页（预览时会保存）",
+      "evidence": "card=c1"
+    },
+    {
+      "qa": "QA-17",
+      "name": "UI-重新开始确认",
+      "status": "PASS",
+      "detail": "重新开始前出现确认",
+      "evidence": ""
+    }
+  ]
+}
