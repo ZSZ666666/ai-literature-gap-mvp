@@ -5,6 +5,8 @@
 > **公网页面是静态交互原型（模拟数据），不是真实解析后端。**
 > 交互原型：<https://zsz666666.github.io/ai-literature-gap-mvp/>
 >
+> **WorkBuddy 备用入口（服务端部署，GitHub 跨境访问不稳定时使用）**：<https://topic-compass-63830.app.workbuddy.host/?sharecode=I2FUCSDIK7>
+>
 > 真实 `mvp/` v0.4 需要本地运行 Python 服务；GitHub Pages 不能运行 Python 后端。
 
 ## 功能
@@ -77,6 +79,8 @@ versions/       # 版本快照
 ## 部署
 
 - 公网静态原型（GitHub Pages）：<https://zsz666666.github.io/ai-literature-gap-mvp/>
+- **WorkBuddy 备用入口（服务端部署）**：<https://topic-compass-63830.app.workbuddy.host/?sharecode=I2FUCSDIK7>
+  - 用途：GitHub 仓库/Pages 因跨境网络访问不稳定时使用；部署在 WorkBuddy 服务端。
 - GitHub 仓库：<https://github.com/ZSZ666666/ai-literature-gap-mvp>
 - Release：<https://github.com/ZSZ666666/ai-literature-gap-mvp/releases/tag/v0.4>
 - 说明：Pages 只托管静态原型；真实 `mvp/` 后端请本地运行。154MB zip 资产需本机执行上面的 `gh release upload`。
