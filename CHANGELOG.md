@@ -176,3 +176,10 @@
 - Release：<https://github.com/ZSZ666666/ai-literature-gap-mvp/releases/tag/v0.4>；154MB zip 资产需本机执行 `gh release upload v0.4 "AI就业文献PDF.zip"`（沙箱代理阻断 uploads.github.com）
 - 备注：`git push` 在本会话被代理 408/502 阻断，改用 GitHub Git Data API 上传；本地 git commit `fb7e14d` 与远程 main 未对齐，远程为准；`mvp/data` 已脱敏（无 `/Users/`、无 API Key/.env/私钥）；公开仓库含真实论文数据，版权归原作者
 - 回滚方法：GitHub 删除仓库/关闭 Pages；本地删除 README.md、index.html、.gitignore、.nojekyll；mvp/data 脱敏不可逆（原始绝对路径前缀为项目根目录，已从公开文件清除）
+
+## v0.1（公开仓库脱敏修正）— 2026-12-06 09:35
+
+- 变更文件：CHANGELOG.md、dialog.md
+- 变更原因：发现部署记录的回滚说明含本机绝对路径；已替换为“项目根目录（已脱敏）”。为清除公开历史中的该路径，远程 main 重建为单根提交 `b0e0473688b1fd4165f2ee95bf6385edb68eb0a8`，旧提交不可达；Pages 重建 built
+- 对应 dialog.md 记录：2026-12-06 09:35 公开仓库脱敏修正
+- 回滚方法：保留当前根提交；如需回退部署，删除仓库/关闭 Pages；本机路径不再出现在公开文件
