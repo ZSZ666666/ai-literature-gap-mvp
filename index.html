@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>选题罗盘 · AI 文献缺口与选题工作台</title>
+<style>
+  :root{--bg:#f5f7fa;--card:#fff;--ink:#16202a;--muted:#667085;--line:#e4e7ec;
+    --accent:#0f766e;--accent2:#115e59;--accent-weak:#e6f4f1;--warn:#b45309;--warn-weak:#fff7e6}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#f0fdfa 0,#f5f7fa 360px);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+  .wrap{max-width:1040px;margin:0 auto;padding:48px 22px 60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-bottom:32px}
+  .mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:#fff}
+  .tag{font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-weak);padding:4px 9px;border-radius:999px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:0 0 14px;letter-spacing:-.5px}
+  .lead{font-size:16px;color:#475467;max-width:760px;margin:0 0 24px}
+  .notice{display:flex;gap:12px;align-items:flex-start;background:var(--warn-weak);border:1px solid #fde7b0;
+    color:#7a4a08;padding:14px 16px;border-radius:14px;font-size:13px;margin:0 0 26px}
+  .notice b{color:#7a3e00}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:38px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 18px;border-radius:11px;
+    font-weight:700;font-size:14px;text-decoration:none;border:1px solid transparent}
+  .btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent2)}
+  .btn.ghost{background:#fff;border-color:var(--line);color:#344054}.btn.ghost:hover{background:#f9fafb}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(16,24,40,.05)}
+  .card .n{width:26px;height:26px;border-radius:8px;background:var(--accent-weak);color:var(--accent2);
+    display:grid;place-items:center;font-size:12px;font-weight:800;margin-bottom:10px}
+  .card h3{font-size:14px;margin:0 0 4px}.card p{font-size:12.5px;color:var(--muted);margin:0}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+  .panel h2{font-size:17px;margin:0 0 8px}
+  .panel p{font-size:13px;color:#475467;margin:0 0 12px}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;overflow:auto;font-size:12.5px;margin:0}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:#ecfdf3;color:#067647}
+  .chip.warn{background:var(--warn-weak);color:var(--warn)}
+  .chip.muted{background:#f2f4f7;color:#475467}
+  .links{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px}
+  .links a{color:var(--accent2);text-decoration:none;font-weight:600}
+  .links a:hover{text-decoration:underline}
+  footer{font-size:12px;color:var(--muted);margin-top:28px}
+  @media(max-width:800px){.grid{grid-template-columns:1fr}.wrap{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="mark">◈</span> 选题罗盘 <span class="tag">AI 文献缺口与选题工作台</span></div>
+
+  <h1>从一批文献里，找到带证据的研究缺口和选题。</h1>
+  <p class="lead">上传 PDF/Word/TXT，抽取原文证据，生成 A/B/C 研究缺口与 9 字段选题卡，导出 Markdown/Word。方向可以留空，先看示例也行。</p>
+
+  <div class="notice">
+    <span>ⓘ</span>
+    <div><b>当前公网页面是交互原型（模拟数据），不是真实解析后端。</b>
+      真实 <code>mvp/</code> v0.4 需要本地运行 Python 服务；GitHub Pages 只能托管静态页面，不能运行 Python 后端。</div>
+  </div>
+
+  <div class="actions">
+    <a class="btn primary" href="prototype.html">打开交互原型 →</a>
+    <a class="btn ghost" href="https://github.com/ZSZ666666/ai-literature-gap-mvp">查看源码 / README</a>
+    <a class="btn ghost" href="https://github.com/ZSZ666666/ai-literature-gap-mvp/releases/tag/v0.4">查看 Release（测试数据）</a>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="n">1</div><h3>新建项目</h3><p>方向可选填；也可以直接打开示例，先看效果。</p></div>
+    <div class="card"><div class="n">2</div><h3>上传与解析</h3><p>PDF/Word/TXT 本地解析；失败/重复有提示，不阻塞主线。</p></div>
+    <div class="card"><div class="n">3</div><h3>缺口与证据</h3><p>每条缺口带原文、文献、页码/段落；可勾选、合并、删除、撤销。</p></div>
+    <div class="card"><div class="n">4</div><h3>选题卡</h3><p>3–5 张卡，9 字段可编辑；来源缺口/证据保留。</p></div>
+    <div class="card"><div class="n">5</div><h3>导出</h3><p>Markdown/Word；勾选内容、预览、元数据、覆盖说明。</p></div>
+    <div class="card"><div class="n">✓</div><h3>测试</h3><p>自动化 36 PASS / 0 FAIL / 3 BLOCKED；详细报告见仓库。</p></div>
+  </div>
+
+  <div class="panel">
+    <h2>在本地运行真实 MVP</h2>
+    <p>需要 Python 3.9+；数据只存本机，不上传外部服务。</p>
+    <pre>cd mvp
+python3 -m pip install -r requirements.txt
+python3 app.py
+# 打开 http://127.0.0.1:8000</pre>
+    <p style="margin-top:12px">点“先看示例（推荐）”约 30 秒看到 10 篇示例文献生成的缺口和选题卡；也可以上传自己的 10–30 篇文本型文献。</p>
+  </div>
+
+  <div class="panel">
+    <h2>测试与文档</h2>
+    <div class="stats">
+      <span class="chip">36 PASS</span>
+      <span class="chip">0 FAIL</span>
+      <span class="chip warn">3 BLOCKED（人工/兼容性）</span>
+      <span class="chip muted">12/12 文本型 PDF 解析成功</span>
+      <span class="chip muted">10/10 证据锚点命中</span>
+    </div>
+    <div class="links" style="margin-top:14px">
+      <a href="https://github.com/ZSZ666666/ai-literature-gap-mvp/blob/main/tests/report.md">测试报告</a>
+      <a href="https://github.com/ZSZ666666/ai-literature-gap-mvp/blob/main/04-PRD.md">PRD</a>
+      <a href="https://github.com/ZSZ666666/ai-literature-gap-mvp/blob/main/05-试用脚本.md">试用脚本</a>
+      <a href="https://github.com/ZSZ666666/ai-literature-gap-mvp/blob/main/CHANGELOG.md">版本记录</a>
+    </div>
+  </div>
+
+  <footer>本地优先 · 无外部 API/LLM · 数据保存在 mvp/data/ · 公网页面为静态原型</footer>
+</div>
+</body>
+</html>

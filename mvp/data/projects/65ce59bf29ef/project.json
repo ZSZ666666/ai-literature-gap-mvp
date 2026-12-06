@@ -1,0 +1,25 @@
+{
+  "id": "65ce59bf29ef",
+  "name": "AI 采用对就业结构的影响",
+  "direction": "AI 采用对就业结构的影响",
+  "discipline": "",
+  "language": "中英混合（英文略多）",
+  "doc_type": "期刊论文",
+  "created_at": "2026-12-05 23:51:07",
+  "version": "v0.3",
+  "files": [],
+  "docs": [],
+  "evidence": [],
+  "gaps": [],
+  "selected_gap_ids": [],
+  "cards": [],
+  "coverage": {
+    "success": 0,
+    "failed": 0,
+    "duplicate": 0,
+    "skipped": 0,
+    "details": []
+  },
+  "matrix": [],
+  "exported_at": ""
+}

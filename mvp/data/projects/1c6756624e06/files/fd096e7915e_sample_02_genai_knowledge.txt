@@ -1,0 +1,19 @@
+生成式人工智能对知识型岗位的影响：文献综述（示例二）
+
+Abstract
+This review examines how generative AI affects knowledge work. Most studies remain at the occupational level and provide limited evidence on task-level substitution and augmentation. The literature lacks a consistent task taxonomy, which makes findings difficult to compare.
+
+1 Introduction
+Generative AI tools are rapidly diffusing into knowledge-intensive occupations. Prior work often treats occupations as homogeneous units, ignoring variation in tasks within the same occupation. This is a major limitation for understanding which tasks are augmented and which are replaced.
+
+2 Method
+We reviewed 68 studies published between 2020 and 2025. Studies were coded by occupation, task, data source, and outcome. The sample is concentrated in English-language journals and in a small number of high-income countries.
+
+3 Results
+The reviewed studies report mixed findings. Some studies find productivity gains, while others find no significant effect. The evidence on task-level effects is insufficient, and the samples are often small and non-representative.
+
+4 Discussion
+A key gap is the lack of longitudinal evidence on how task structures change after generative AI adoption. Existing data are mostly cross-sectional, and causal identification remains weak. Future research should combine job postings, task surveys, and employer interviews.
+
+5 Limitations and future work
+This review is limited by the available literature: the sample excludes non-English studies and gray literature. The coding of tasks relies on author descriptions, which vary across studies. Future work should develop a shared task taxonomy and test it across occupations and countries.
